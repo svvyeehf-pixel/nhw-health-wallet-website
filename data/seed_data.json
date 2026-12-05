@@ -1,0 +1,1083 @@
+{
+ "active_patient_id": "PAT-1002",
+ "patients": [
+  {
+   "id": "PAT-1001",
+   "full_name": "عمرو خالد حمزة",
+   "national_id": "30000000000001",
+   "phone": "01000000001",
+   "relation": "مريض مستقل",
+   "blood_type": "O+",
+   "governorate": "دمياط",
+   "allergies": [
+    "البنسلين",
+    "السلفا"
+   ],
+   "chronic_diseases": [
+    "ضغط الدم المرتفع"
+   ],
+   "otp": {
+    "code": "453331",
+    "expires_at": "2026-11-27 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [
+    {
+     "id": "GLU-101",
+     "datetime": "2026-11-27 08:30",
+     "value": 108,
+     "context": "صائم",
+     "status": "طبيعي",
+     "sms_sent": false
+    }
+   ],
+   "medications": [
+    {
+     "id": "MED-1",
+     "name": "كونكور 5 مجم (Concor 5mg)",
+     "dosage": "قرص واحد صباحاً",
+     "time": "08:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    },
+    {
+     "id": "MED-2",
+     "name": "فيتامين د3 1000 وحدة",
+     "dosage": "كبسولة بعد الغداء",
+     "time": "14:00",
+     "duration": "30 يوماً",
+     "source": "إضافة شخصية",
+     "taken_today": true
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-101",
+     "date": "2026-11-18",
+     "type": "روشتة إلكترونية",
+     "title": "متابعة ضغط الدم (ICD-10: I10)",
+     "governorate": "دمياط",
+     "facility": "مستشفى دمياط العام",
+     "doctor": "د. هشام فؤاد رزق",
+     "details": "كونكور 5 مجم — قرص يومياً صباحاً مع متابعة الضغط أسبوعياً."
+    },
+    {
+     "id": "REC-102",
+     "date": "2026-11-10",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة ووظائف كلى (CBC & Creatinine)",
+     "governorate": "دمياط",
+     "facility": "معمل المختبر — فرع دمياط",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 14.2 جم/ديسيلتر — وظائف الكلى ضمن المعدل الطبيعي."
+    }
+   ],
+   "audit_logs": [
+    {
+     "datetime": "2026-11-18 11:20",
+     "doctor": "د. هشام فؤاد رزق",
+     "doctor_otp": "478932",
+     "governorate": "دمياط",
+     "facility": "مستشفى دمياط العام",
+     "auth_method": "Dual-OTP (طبيب + مريض)",
+     "action": "فتح السجل ومعاينة المريض وإصدار روشتة"
+    }
+   ],
+   "address": "12 شارع الجمهورية، دمياط",
+   "blood_card": {
+    "card_no": "BC-1001-115163",
+    "donor": true,
+    "last_donation": "2026-06-14",
+    "rh": "O+",
+    "emergency_contact": "قريب من الدرجة الأولى",
+    "emergency_phone": "01590067921"
+   }
+  },
+  {
+   "id": "PAT-1002",
+   "full_name": "دينا سامح رشاد",
+   "national_id": "30000000000002",
+   "phone": "01000000002",
+   "relation": "أم (مرافق عائلي)",
+   "blood_type": "A+",
+   "governorate": "دمياط",
+   "allergies": [
+    "الأسبرين"
+   ],
+   "chronic_diseases": [
+    "السكري من النوع الثاني",
+    "خشونة المفاصل"
+   ],
+   "otp": {
+    "code": "880407",
+    "expires_at": "2026-11-27 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 30,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [
+    {
+     "id": "GLU-201",
+     "datetime": "2026-11-27 09:00",
+     "value": 162,
+     "context": "بعد الأكل بساعتين",
+     "status": "طبيعي",
+     "sms_sent": false
+    }
+   ],
+   "medications": [
+    {
+     "id": "MED-3",
+     "name": "أنسولين لانتوس (Lantus Insulin)",
+     "dosage": "16 وحدة قبل النوم",
+     "time": "22:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    },
+    {
+     "id": "MED-4",
+     "name": "جلوكوفاج 1000 مجم (Glucophage)",
+     "dosage": "قرص بعد العشاء",
+     "time": "20:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-201",
+     "date": "2026-11-12",
+     "type": "روشتة إلكترونية",
+     "title": "متابعة السكري وجرعة الأنسولين (ICD-10: E11)",
+     "governorate": "الدقهلية",
+     "facility": "مستشفى المنصورة الجامعي",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "أنسولين لانتوس 16 وحدة ليلاً + جلوكوفاج 1000 مجم بعد العشاء."
+    }
+   ],
+   "audit_logs": [
+    {
+     "datetime": "2026-11-12 13:10",
+     "doctor": "د. منى خالد الشاذلي",
+     "doctor_otp": "238625",
+     "governorate": "الدقهلية",
+     "facility": "مستشفى المنصورة الجامعي",
+     "auth_method": "Dual-OTP (طبيب + مريض)",
+     "action": "معاينة السجل وتجديد روشتة الأنسولين"
+    }
+   ],
+   "address": "12 شارع الجمهورية، دمياط",
+   "blood_card": {
+    "card_no": "BC-1002-649745",
+    "donor": true,
+    "last_donation": "2026-06-14",
+    "rh": "A+",
+    "emergency_contact": "قريب من الدرجة الأولى",
+    "emergency_phone": "01042806666"
+   }
+  },
+  {
+   "id": "PAT-1003",
+   "full_name": "هبة أيمن قنديل",
+   "age": "40",
+   "national_id": "30000000000003",
+   "phone": "01000000003",
+   "relation": "مريض مستقل",
+   "blood_type": "A-",
+   "governorate": "القاهرة",
+   "address": "86 شارع المحطة، القاهرة",
+   "blood_card": {
+    "card_no": "BC-1003-576726",
+    "donor": true,
+    "last_donation": "2026-01-21",
+    "rh": "A-",
+    "emergency_contact": "الأخ",
+    "emergency_phone": "01503218195"
+   },
+   "allergies": [
+    "السلفا"
+   ],
+   "chronic_diseases": [
+    "الربو"
+   ],
+   "otp": {
+    "code": "511848",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1003",
+     "name": "جلوكوفاج 500 مجم",
+     "dosage": "قرص بعد الأكل",
+     "time": "13:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1003",
+     "date": "2026-11-08",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "القاهرة",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 15.4 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1004",
+   "full_name": "هدير حاتم رزق",
+   "age": "53",
+   "national_id": "30000000000004",
+   "phone": "01000000004",
+   "relation": "مريض مستقل",
+   "blood_type": "O-",
+   "governorate": "دمياط",
+   "address": "80 شارع المحطة، دمياط",
+   "blood_card": {
+    "card_no": "BC-1004-644551",
+    "donor": false,
+    "last_donation": "2026-03-23",
+    "rh": "O-",
+    "emergency_contact": "الأخ",
+    "emergency_phone": "01233687009"
+   },
+   "allergies": [
+    "البنسلين"
+   ],
+   "chronic_diseases": [
+    "السكري من النوع الثاني"
+   ],
+   "otp": {
+    "code": "733311",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1004",
+     "name": "كونكور 5 مجم (Concor 5mg)",
+     "dosage": "قرص واحد صباحاً",
+     "time": "08:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1004",
+     "date": "2026-11-13",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "دمياط",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 13.6 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1005",
+   "full_name": "سلمى وائل زكي",
+   "age": "39",
+   "national_id": "30000000000005",
+   "phone": "01000000005",
+   "relation": "مريض مستقل",
+   "blood_type": "A-",
+   "governorate": "الأقصر",
+   "address": "4 شارع فيصل، الأقصر",
+   "blood_card": {
+    "card_no": "BC-1005-459650",
+    "donor": false,
+    "last_donation": "2026-02-18",
+    "rh": "A-",
+    "emergency_contact": "الأب",
+    "emergency_phone": "01253022980"
+   },
+   "allergies": [
+    "الأيودين"
+   ],
+   "chronic_diseases": [
+    "الصرع"
+   ],
+   "otp": {
+    "code": "387981",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1005",
+     "name": "فنتولين بخاخ",
+     "dosage": "عند اللزوم",
+     "time": "—",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1005",
+     "date": "2026-11-20",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "الأقصر",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 14.5 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1006",
+   "full_name": "نور هانم عادل",
+   "age": "59",
+   "national_id": "30000000000006",
+   "phone": "01000000006",
+   "relation": "مريض مستقل",
+   "blood_type": "AB+",
+   "governorate": "القاهرة",
+   "address": "43 شارع المحطة، القاهرة",
+   "blood_card": {
+    "card_no": "BC-1006-721804",
+    "donor": true,
+    "last_donation": "2026-04-15",
+    "rh": "AB+",
+    "emergency_contact": "الأم",
+    "emergency_phone": "01598946477"
+   },
+   "allergies": [
+    "السلفا"
+   ],
+   "chronic_diseases": [
+    "أمراض الغدة الدرقية"
+   ],
+   "otp": {
+    "code": "135119",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1006",
+     "name": "أملور 5 مجم",
+     "dosage": "قرص مساءً",
+     "time": "20:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1006",
+     "date": "2026-11-21",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "القاهرة",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 14.3 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1007",
+   "full_name": "حسن طارق بدوي",
+   "age": "21",
+   "national_id": "30000000000007",
+   "phone": "01000000007",
+   "relation": "مريض مستقل",
+   "blood_type": "A+",
+   "governorate": "المنوفية",
+   "address": "119 شارع بورسعيد، المنوفية",
+   "blood_card": {
+    "card_no": "BC-1007-303153",
+    "donor": true,
+    "last_donation": "2026-09-10",
+    "rh": "A+",
+    "emergency_contact": "الأخت",
+    "emergency_phone": "01230552793"
+   },
+   "allergies": [
+    "المكسرات"
+   ],
+   "chronic_diseases": [
+    "ضغط الدم المرتفع",
+    "السكري من النوع الثاني"
+   ],
+   "otp": {
+    "code": "718147",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1007",
+     "name": "أملور 5 مجم",
+     "dosage": "قرص مساءً",
+     "time": "20:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1007",
+     "date": "2026-11-10",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "المنوفية",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 11.2 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1008",
+   "full_name": "جنى عمرو صابر",
+   "age": "71",
+   "national_id": "30000000000008",
+   "phone": "01000000008",
+   "relation": "مريض مستقل",
+   "blood_type": "A-",
+   "governorate": "الجيزة",
+   "address": "119 شارع الهرم، الجيزة",
+   "blood_card": {
+    "card_no": "BC-1008-450131",
+    "donor": true,
+    "last_donation": "2026-05-10",
+    "rh": "A-",
+    "emergency_contact": "الزوج/ة",
+    "emergency_phone": "01256273674"
+   },
+   "allergies": [
+    "الإيبوبروفين"
+   ],
+   "chronic_diseases": [
+    "الربو"
+   ],
+   "otp": {
+    "code": "815806",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1008",
+     "name": "أملور 5 مجم",
+     "dosage": "قرص مساءً",
+     "time": "20:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1008",
+     "date": "2026-11-15",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "الجيزة",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 15.3 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1009",
+   "full_name": "سحر أيوب نصيف",
+   "age": "36",
+   "national_id": "30000000000009",
+   "phone": "01000000009",
+   "relation": "مريض مستقل",
+   "blood_type": "O-",
+   "governorate": "أسيوط",
+   "address": "31 شارع سعد زغلول، أسيوط",
+   "blood_card": {
+    "card_no": "BC-1009-120578",
+    "donor": true,
+    "last_donation": "2026-05-27",
+    "rh": "O-",
+    "emergency_contact": "الأم",
+    "emergency_phone": "01533511466"
+   },
+   "allergies": [
+    "الأسبرين"
+   ],
+   "chronic_diseases": [
+    "الربو"
+   ],
+   "otp": {
+    "code": "998339",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1009",
+     "name": "إلتروكسين 50 مكجم",
+     "dosage": "قرص على الريق",
+     "time": "07:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1009",
+     "date": "2026-11-04",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "أسيوط",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 14.5 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1010",
+   "full_name": "آية ناجي رضا الدسوقي",
+   "age": "48",
+   "national_id": "30000000000010",
+   "phone": "01000000010",
+   "relation": "مريض مستقل",
+   "blood_type": "O+",
+   "governorate": "الجيزة",
+   "address": "3 طريق الكورنيش، الجيزة",
+   "blood_card": {
+    "card_no": "BC-1010-886989",
+    "donor": false,
+    "last_donation": "2026-02-20",
+    "rh": "O+",
+    "emergency_contact": "الأخت",
+    "emergency_phone": "01077311774"
+   },
+   "allergies": [
+    "السلفا"
+   ],
+   "chronic_diseases": [
+    "ضغط الدم المرتفع",
+    "السكري من النوع الثاني"
+   ],
+   "otp": {
+    "code": "762600",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1010",
+     "name": "أملور 5 مجم",
+     "dosage": "قرص مساءً",
+     "time": "20:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1010",
+     "date": "2026-11-21",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "الجيزة",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 15.7 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1011",
+   "full_name": "ليلى عزت جابر خليل",
+   "age": "62",
+   "national_id": "30000000000011",
+   "phone": "01000000011",
+   "relation": "مريض مستقل",
+   "blood_type": "AB+",
+   "governorate": "الدقهلية",
+   "address": "90 طريق الكورنيش، الدقهلية",
+   "blood_card": {
+    "card_no": "BC-1011-559050",
+    "donor": false,
+    "last_donation": "2026-01-18",
+    "rh": "AB+",
+    "emergency_contact": "الزوج/ة",
+    "emergency_phone": "01025891229"
+   },
+   "allergies": [
+    "الأيودين"
+   ],
+   "chronic_diseases": [
+    "الصرع"
+   ],
+   "otp": {
+    "code": "070561",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1011",
+     "name": "كونكور 5 مجم (Concor 5mg)",
+     "dosage": "قرص واحد صباحاً",
+     "time": "08:00",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1011",
+     "date": "2026-11-22",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "الدقهلية",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 16.0 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  },
+  {
+   "id": "PAT-1012",
+   "full_name": "طارق منير ناجي خليل",
+   "age": "37",
+   "national_id": "30000000000012",
+   "phone": "01000000012",
+   "relation": "مريض مستقل",
+   "blood_type": "B-",
+   "governorate": "سوهاج",
+   "address": "61 شارع الهرم، سوهاج",
+   "blood_card": {
+    "card_no": "BC-1012-936095",
+    "donor": true,
+    "last_donation": "2026-09-16",
+    "rh": "B-",
+    "emergency_contact": "الأخ",
+    "emergency_phone": "01088381280"
+   },
+   "allergies": [
+    "اللاتكس"
+   ],
+   "chronic_diseases": [
+    "القولون العصبي"
+   ],
+   "otp": {
+    "code": "489707",
+    "expires_at": "2026-12-31 23:00",
+    "active": true
+   },
+   "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+   },
+   "glucose_readings": [],
+   "medications": [
+    {
+     "id": "MED-1012",
+     "name": "فنتولين بخاخ",
+     "dosage": "عند اللزوم",
+     "time": "—",
+     "duration": "مستمر",
+     "source": "روشتة طبيب",
+     "taken_today": false
+    }
+   ],
+   "records": [
+    {
+     "id": "REC-1012",
+     "date": "2026-11-11",
+     "type": "تحاليل معملية",
+     "title": "صورة دم كاملة (CBC)",
+     "governorate": "سوهاج",
+     "facility": "معمل المختبر",
+     "doctor": "د. منى خالد الشاذلي",
+     "details": "الهيموجلوبين 13.3 جم/ديسيلتر."
+    }
+   ],
+   "audit_logs": []
+  }
+ ],
+ "sms_logs": [
+  {
+   "id": "SMS-1001",
+   "datetime": "2026-11-27 11:30",
+   "patient_id": "PAT-1002",
+   "phone": "01000000002",
+   "channel": "SMS (هواتف قديمة وذكية)",
+   "type": "تذكير جرعة أنسولين",
+   "message": "تذكير المحفظة الصحية: موعد جرعة أنسولين لانتوس (16 وحدة) الساعة 22:00.",
+   "delivery_status": "تم الإرسال"
+  }
+ ],
+ "examination_logs": [
+  {
+   "id": "EXM-501",
+   "datetime": "2026-11-18 11:20",
+   "doctor_name": "د. هشام فؤاد رزق",
+   "doctor_otp": "124810",
+   "patient_name": "عمرو خالد حمزة",
+   "patient_otp": "756900",
+   "governorate": "دمياط",
+   "facility": "مستشفى دمياط العام",
+   "summary": "معاينة ملف المريض وإصدار روشتة ضغط الدم"
+  },
+  {
+   "id": "EXM-502",
+   "datetime": "2026-11-12 13:10",
+   "doctor_name": "د. منى خالد الشاذلي",
+   "doctor_otp": "720031",
+   "patient_name": "دينا سامح رشاد",
+   "patient_otp": "716712",
+   "governorate": "الدقهلية",
+   "facility": "مستشفى المنصورة الجامعي",
+   "summary": "معاينة السجل الطبي وتجديد روشتة الأنسولين"
+  }
+ ],
+ "active_doctor": {
+  "id": "DOC-301",
+  "name": "د. هشام فؤاد رزق",
+  "specialty": "استشاري الباطنة والقلب",
+  "syndicate_id": "EG-MED-10001",
+  "doctor_otp": "343122",
+  "avatar": "assets/doc-1.jpg",
+  "status": "معتمد",
+  "governorate": "دمياط",
+  "facility_type": "مستشفى حكومي",
+  "facility_name": "مستشفى دمياط العام",
+  "documents": {
+   "national_id": "موثق",
+   "graduation_cert": "موثق",
+   "syndicate_card": "موثق"
+  },
+  "name_en": "Dr. Hisham Fouad Rizk",
+  "specialty_en": "Internal Medicine & Cardiology Consultant",
+  "governorate_en": "Damietta",
+  "facility_en": "Damietta General Hospital"
+ },
+ "doctors": [
+  {
+   "id": "DOC-301",
+   "name": "د. هشام فؤاد رزق",
+   "specialty": "استشاري الباطنة والقلب",
+   "syndicate_id": "EG-MED-10001",
+   "doctor_otp": "200386",
+   "avatar": "assets/doc-1.jpg",
+   "governorate": "دمياط",
+   "facility_type": "مستشفى حكومي",
+   "facility_name": "مستشفى دمياط العام",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "28504111200319",
+    "graduation_cert": "طب المنصورة 2010",
+    "syndicate_card": "كارنيه #10001 ساري"
+   },
+   "name_en": "Dr. Hisham Fouad Rizk",
+   "specialty_en": "Internal Medicine & Cardiology Consultant",
+   "governorate_en": "Damietta",
+   "facility_en": "Damietta General Hospital"
+  },
+  {
+   "id": "DOC-302",
+   "name": "د. منى خالد الشاذلي",
+   "specialty": "أخصائي الغدد الصماء والسكري",
+   "syndicate_id": "EG-MED-10002",
+   "doctor_otp": "996784",
+   "avatar": "assets/doc-2.jpg",
+   "governorate": "الدقهلية",
+   "facility_type": "مستشفى حكومي",
+   "facility_name": "مستشفى المنصورة الجامعي",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "29009221300412",
+    "graduation_cert": "طب القاهرة 2014",
+    "syndicate_card": "كارنيه #10002 ساري"
+   },
+   "name_en": "Dr. Mona Khaled El-Shazly",
+   "specialty_en": "Endocrinology & Diabetes Specialist",
+   "governorate_en": "Dakahlia",
+   "facility_en": "Mansoura University Hospital"
+  },
+  {
+   "id": "DOC-303",
+   "name": "د. أيمن صلاح فهمي",
+   "specialty": "أخصائي الصدر والحساسية",
+   "syndicate_id": "EG-MED-10003",
+   "doctor_otp": "917964",
+   "avatar": "assets/doc-3.jpg",
+   "governorate": "القاهرة",
+   "facility_type": "عيادة خاصة",
+   "facility_name": "عيادة الشفاء التخصصية",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "29307150101894",
+    "graduation_cert": "طب عين شمس 2017",
+    "syndicate_card": "كارنيه #10003 ساري"
+   },
+   "name_en": "Dr. Ayman Salah Fahmy",
+   "specialty_en": "Pulmonology & Allergy Specialist",
+   "governorate_en": "Cairo",
+   "facility_en": "Al-Shifa Specialized Clinic"
+  },
+  {
+   "id": "DOC-302",
+   "name": "د. رنا سمير قدري",
+   "specialty": "نساء وتوليد",
+   "syndicate_id": "EG-MED-10004",
+   "doctor_otp": "844730",
+   "avatar": "assets/doc-1.jpg",
+   "governorate": "الإسكندرية",
+   "facility_type": "مستشفى حكومي",
+   "facility_name": "مستشفى الإسكندرية المركزي",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "28611122270017",
+    "graduation_cert": "طب القاهرة 2012",
+    "syndicate_card": "كارنيه ساري"
+   }
+  },
+  {
+   "id": "DOC-303",
+   "name": "د. شريف هاني بدر",
+   "specialty": "عظام",
+   "syndicate_id": "EG-MED-10005",
+   "doctor_otp": "971002",
+   "avatar": "assets/doc-1.jpg",
+   "governorate": "بورسعيد",
+   "facility_type": "مستشفى حكومي",
+   "facility_name": "مستشفى بورسعيد المركزي",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "28607200838916",
+    "graduation_cert": "طب القاهرة 2012",
+    "syndicate_card": "كارنيه ساري"
+   }
+  },
+  {
+   "id": "DOC-304",
+   "name": "د. لمى وائل فؤاد",
+   "specialty": "أطفال",
+   "syndicate_id": "EG-MED-10006",
+   "doctor_otp": "011831",
+   "avatar": "assets/doc-1.jpg",
+   "governorate": "الغربية",
+   "facility_type": "مستشفى حكومي",
+   "facility_name": "مستشفى الغربية المركزي",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "28609012762069",
+    "graduation_cert": "طب القاهرة 2012",
+    "syndicate_card": "كارنيه ساري"
+   }
+  },
+  {
+   "id": "DOC-305",
+   "name": "د. ياسمين سامح عادل",
+   "specialty": "جراحة عامة",
+   "syndicate_id": "EG-MED-10007",
+   "doctor_otp": "621647",
+   "avatar": "assets/doc-1.jpg",
+   "governorate": "القاهرة",
+   "facility_type": "مستشفى حكومي",
+   "facility_name": "مستشفى القاهرة المركزي",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "28605113309881",
+    "graduation_cert": "طب القاهرة 2012",
+    "syndicate_card": "كارنيه ساري"
+   }
+  },
+  {
+   "id": "DOC-306",
+   "name": "د. عمر حسان الجندي",
+   "specialty": "باطنة",
+   "syndicate_id": "EG-MED-10008",
+   "doctor_otp": "786364",
+   "avatar": "assets/doc-1.jpg",
+   "governorate": "الغربية",
+   "facility_type": "مستشفى حكومي",
+   "facility_name": "مستشفى الغربية المركزي",
+   "status": "معتمد",
+   "documents": {
+    "national_id": "28607032807176",
+    "graduation_cert": "طب القاهرة 2012",
+    "syndicate_card": "كارنيه ساري"
+   }
+  }
+ ],
+ "issued_prescriptions": [
+  {
+   "rx_number": "RX-2026-901",
+   "date": "2026-11-18",
+   "patient_name": "عمرو خالد حمزة",
+   "governorate": "دمياط",
+   "facility": "مستشفى دمياط العام",
+   "diagnosis": "I10 — ارتفاع ضغط الدم الأساسي",
+   "medications": "كونكور 5 مجم (قرص صباحاً)",
+   "sync_status": "مُرحّلة للمحفظة"
+  }
+ ],
+ "epidemiological_alerts": [
+  {
+   "icd10": "J11 — الإنفلونزا الموسمية",
+   "governorate": "القاهرة",
+   "cases_today": 142,
+   "trend": "مرتفع",
+   "alert_level": "تنبيه مبكر"
+  },
+  {
+   "icd10": "I10 — ارتفاع ضغط الدم الأساسي",
+   "governorate": "دمياط",
+   "cases_today": 58,
+   "trend": "مستقر",
+   "alert_level": "طبيعي"
+  },
+  {
+   "icd10": "E11 — السكري من النوع الثاني",
+   "governorate": "الدقهلية",
+   "cases_today": 84,
+   "trend": "مستقر",
+   "alert_level": "طبيعي"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "مستشفى دمياط العام",
+   "type": "مستشفى حكومي",
+   "governorate": "دمياط",
+   "encryption": "E2EE / TLS 1.3",
+   "status": "متصل لحظياً"
+  },
+  {
+   "name": "مستشفى المنصورة الجامعي",
+   "type": "مستشفى حكومي",
+   "governorate": "الدقهلية",
+   "encryption": "E2EE / TLS 1.3",
+   "status": "متصل لحظياً"
+  },
+  {
+   "name": "معمل المختبر — فرع دمياط",
+   "type": "معمل تحاليل خاص",
+   "governorate": "دمياط",
+   "encryption": "E2EE / TLS 1.3",
+   "status": "متصل لحظياً"
+  }
+ ],
+ "developers": []
+}

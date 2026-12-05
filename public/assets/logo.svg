@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" width="340" height="72" role="img" aria-label="المحفظة الصحية القومية">
+  <defs>
+    <linearGradient id="shieldLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3E8267"/>
+      <stop offset="100%" stop-color="#244E3D"/>
+    </linearGradient>
+  </defs>
+  <!-- أيقونة الدرع الصحي المشفر (الوضع النهاري) -->
+  <g transform="translate(274, 8)">
+    <rect x="0" y="0" width="56" height="56" rx="16" fill="#EAF2F0" stroke="#C5DDD4" stroke-width="1.5"/>
+    <path d="M28 10 L43 16 V28 C43 37.5 36.5 44.5 28 47.5 C19.5 44.5 13 37.5 13 28 V16 Z" fill="url(#shieldLight)"/>
+    <path d="M28 20 V34 M21 27 H35" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="42" cy="14" r="5" fill="#4A8C7A" stroke="#EAF2F0" stroke-width="2"/>
+  </g>
+  <!-- النص العربي والإنجليزي -->
+  <text x="262" y="34" text-anchor="end" font-family="'Lateef', 'Noto Sans Arabic', sans-serif" font-size="30" font-weight="700" fill="#1E4233" textLength="248" lengthAdjust="spacingAndGlyphs">المحفظة الصحية القومية</text>
+  <text x="262" y="54" text-anchor="end" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4" fill="#4A8C7A">NATIONAL HEALTH WALLET</text>
+</svg>

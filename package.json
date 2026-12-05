@@ -1,0 +1,11 @@
+{
+  "name": "nhw-health-wallet",
+  "private": true,
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "main": "nhwsrv.js",
+  "scripts": {
+    "start": "node nhwsrv.js"
+  }
+}

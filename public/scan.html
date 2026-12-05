@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>المسح السريع للطوارئ | المحفظة الصحية القومية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="scan.css">
+  <link rel="stylesheet" href="admin-ui.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="محفظة صحية">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="tour.css">
+  <script src="server-config.js"></script>
+  <script src="app.js"></script>
+</head>
+<body class="lateef-regular">
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <button class="menu-toggle-btn" onclick="toggleSideDrawer()" aria-label="فتح القائمة الجانبية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="index.html" class="brand-logo"><img src="assets/logo.svg" alt="المحفظة الصحية القومية"></a>
+      </div>
+      <div class="header-actions"><a href="index.html" class="btn btn-outline btn-sm">الرئيسية</a></div>
+    </div>
+  </header>
+
+  <main class="container scan-main">
+    <section class="scan-privacy" role="note">
+      <strong>للأطباء والمسعفين المعتمدين فقط</strong>
+      <p>يعمل المسح السريع مع المشتركين الذين فعّلوه بموافقتهم الصريحة. كل عملية مسح تُسجَّل في سجل وصول المريض باسم الطبيب. هذا نموذج أولي لمشروع تخرج ببيانات تجريبية.</p>
+    </section>
+
+    <section class="card scan-card" id="scan-auth">
+      <h2 class="card-title">1. تأكيد هوية الطبيب / المسعف</h2>
+      <form id="scan-auth-form" autocomplete="off">
+        <div class="form-group">
+          <label for="scan-doctor-otp">كود الطبيب (OTP الثابت)</label>
+          <input id="scan-doctor-otp" class="form-control" inputmode="text" autocapitalize="characters" dir="ltr" style="text-align:center;font-weight:700;letter-spacing:2px" placeholder="مثال: ••••••" required>
+          <small style="color:var(--text-muted);display:block;margin-top:0.35rem">اكتب الكود كاملاً كما هو. كود الحساب التجريبي يحتوي حروفاً وشرطة (مثال: NAME-123456). للأطباء المعتمدين وحسابات الفريق التجريبية فقط.</small>
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit">متابعة</button>
+      </form>
+    </section>
+
+    <section class="card scan-card" id="scan-mode" hidden>
+      <h2 class="card-title">2. اختر طريقة التعرف على المريض</h2>
+      <div class="scan-actions">
+        <button class="btn btn-primary" id="mode-face" type="button">مسح الوجه</button>
+        <button class="btn btn-primary" id="mode-barcode" type="button">مسح الباركود / السوار</button>
+        <button class="btn btn-primary" id="mode-name" type="button">بحث بالاسم</button>
+      </div>
+    </section>
+
+    <section class="card scan-card" id="scan-name" hidden>
+      <h2 class="card-title">3. ابحث بالاسم</h2>
+      <p class="scan-hint">اكتب حرفين أو أكثر من الاسم (عربي أو إنجليزي). تظهر بيانات الطوارئ فقط.</p>
+      <input id="name-q" class="form-control" type="search" autocomplete="off" placeholder="مثال: محمد أو Mohamed">
+      <div id="name-results" style="margin-top:12px"></div>
+      <div class="scan-actions" style="margin-top:10px"><button class="btn btn-outline" id="name-back" type="button">رجوع</button></div>
+    </section>
+
+    <section class="card scan-card" id="scan-barcode" hidden>
+      <h2 class="card-title">3. امسح باركود المريض</h2>
+      <p class="scan-hint">وجّه الكاميرا نحو الباركود المطبوع على بطاقة المريض أو السوار.</p>
+      <div class="scan-stage">
+        <video id="barcode-video" playsinline muted></video>
+        <div class="scan-status" id="barcode-status">جاري تشغيل الكاميرا...</div>
+      </div>
+      <div class="scan-actions">
+        <button class="btn btn-outline" id="barcode-manual-toggle" type="button">إدخال رقم المريض يدوياً</button>
+      </div>
+      <form id="barcode-manual-form" hidden autocomplete="off" style="margin-top:10px">
+        <div class="form-group">
+          <label for="barcode-manual-id">رقم المريض</label>
+          <input id="barcode-manual-id" class="form-control" dir="ltr" style="text-align:center;font-weight:700" placeholder="PAT-1002" required>
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit">بحث وعرض البيانات الحيوية</button>
+      </form>
+    </section>
+
+    <section class="card scan-card" id="scan-cam" hidden>
+      <h2 class="card-title">3. امسح وجه المصاب</h2>
+      <p class="scan-hint">وجّه الكاميرا الأمامية نحو الوجه داخل الإطار.</p>
+      <div class="scan-stage" id="scan-stage">
+        <video id="scan-video" playsinline muted></video>
+        <div class="scan-oval" id="scan-oval"><span class="scan-line"></span></div>
+        <div class="scan-status" id="scan-status">اضغط ابدأ المسح</div>
+      </div>
+      <div class="scan-actions">
+        <button class="btn btn-primary" id="scan-start" type="button">ابدأ المسح</button>
+        <button class="btn btn-outline" id="scan-stop" type="button" hidden>إيقاف</button>
+      </div>
+    </section>
+
+    <section class="card scan-card scan-result" id="scan-result" hidden aria-live="polite"></section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="face-local.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="lib/face-api.js"></script>
+  <script src="lib/zxing.min.js"></script>
+  <script src="face.js"></script>
+  <script src="scan.js"></script>
+  <script src="barcode-scan.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="admin-ui.js"></script>
+  <script src="doctor-flow.js"></script>
+  <script src="extras.js"></script>
+  <script src="tour.js"></script>
+</body>
+</html>

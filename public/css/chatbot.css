@@ -1,0 +1,405 @@
+/* ==========================================================================
+   ملف: css/chatbot.css
+   الوظيفة: قائمة المساعد الصحي المحلي بحركة GPU سلسة ومطابقة للوحة الألوان المرجعية
+   ========================================================================== */
+
+.chat-fab {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 1.4rem;
+  z-index: 220;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--navy-slate);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 0.72rem 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(28, 44, 53, 0.22);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease;
+}
+
+.chat-fab:hover {
+  background: var(--green-dark);
+  transform: translate3d(0, -2px, 0);
+}
+
+.chat-fab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7EE0B2;
+}
+
+.chat-panel {
+  position: fixed;
+  bottom: 5.1rem;
+  left: 1.4rem;
+  z-index: 230;
+  width: min(400px, calc(100vw - 2rem));
+  height: min(550px, calc(100vh - 7rem));
+  background: #FFFFFF;
+  border: 1px solid var(--green-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(28, 44, 53, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0) scale(0.98);
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.chat-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.chat-header {
+  background: var(--green-dark);
+  color: #FFFFFF;
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.chat-header-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.chat-header-sub {
+  font-size: 0.78rem;
+  opacity: 0.86;
+}
+
+.chat-close {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* [TAG: CSS-CHATBOT-BG] */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  background:
+    linear-gradient(rgba(234, 242, 240, 0.68), rgba(255, 255, 255, 0.74)),
+    url('../assets/chatbot-bg.jpg') center top / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.chat-msg {
+  max-width: 88%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  animation: msgFadeIn 0.18s ease-out;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.90);
+  color: #16262E;
+  border: 1px solid rgba(46, 90, 68, 0.18);
+  box-shadow: 0 2px 8px rgba(28, 44, 53, 0.06);
+  border-top-right-radius: 4px;
+}
+
+.chat-msg.bot.alert-msg {
+  background: rgba(253, 242, 242, 0.94);
+  border-color: var(--danger-border);
+  color: #8F1515;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: rgba(46, 90, 68, 0.94);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(46, 90, 68, 0.18);
+  border-top-left-radius: 4px;
+}
+
+.chat-time {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.65;
+  margin-top: 0.28rem;
+}
+
+/* إخفاء شريط التمرير المزعج أسفل الأزرار السريعة مع بقاء السحب سلساً */
+.chat-quick-bar {
+  padding: 0.55rem 0.85rem;
+  background: #FFFFFF;
+  border-top: 1px solid var(--bg-subtle);
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chat-quick-bar::-webkit-scrollbar { display: none; }
+
+.chat-chip {
+  background: var(--bg-mist);
+  color: var(--green-dark);
+  border: 1px solid var(--green-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.78rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.chat-chip:hover { background: var(--green-soft); }
+
+.chat-input-bar {
+  padding: 0.65rem 0.85rem;
+  background: #FFFFFF;
+  border-top: 1px solid var(--green-border);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.chat-input-bar input {
+  flex: 1;
+  padding: 0.52rem 0.85rem;
+  border: 1px solid #C6D8D1;
+  border-radius: 999px;
+  outline: none;
+}
+
+.chat-input-bar input:focus {
+  border-color: var(--green-emerald);
+}
+
+.sms-banner {
+  position: fixed;
+  top: 80px;
+  left: 1.4rem;
+  z-index: 250;
+  width: min(390px, calc(100vw - 2rem));
+  background: #FFFFFF;
+  border: 1px solid var(--green-border);
+  border-right: 4px solid var(--green-dark);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 12px 28px rgba(28, 44, 53, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -10px, 0);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sms-banner.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.sms-banner.urgent {
+  border-right-color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+@keyframes msgFadeIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel, .chat-fab, .sms-banner, .chat-msg {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* [TAG: CSS-CHATBOT-ARROWS] */
+.chat-quick-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.5rem;
+  background: #FFFFFF;
+  border-top: 1px solid var(--bg-subtle);
+}
+.chat-quick-wrap .chat-quick-bar {
+  flex: 1;
+  padding: 0.1rem 0.15rem;
+  border-top: none;
+  scroll-behavior: smooth;
+}
+.chat-scroll-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--green-dark);
+  background: var(--green-dark);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(46, 90, 68, 0.18);
+  transition: transform 0.14s ease, background 0.15s ease;
+}
+.chat-scroll-arrow:hover {
+  background: var(--green-teal);
+  border-color: var(--green-teal);
+  transform: scale(1.06);
+}
+.chat-scroll-arrow:active { transform: scale(0.95); }
+
+
+/* [TAG: CSS-CHATBOT-FAB] أيقونة المساعد الذكي العصرية مع الروبوت (ثابتة يساراً دائماً) */
+.chat-fab {
+  position: fixed !important;
+  left: 18px !important;
+  right: auto !important;
+  bottom: 18px !important;
+  z-index: 255 !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  direction: ltr !important;
+  align-items: center;
+  gap: 0.55rem;
+  visibility: visible !important;
+  opacity: 1 !important;
+  padding: 0.45rem 0.95rem 0.45rem 0.48rem !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #2E5A44 0%, #3E7865 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 8px 22px rgba(46, 90, 68, 0.28) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+.chat-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(46, 90, 68, 0.36) !important;
+}
+.chat-fab-bot-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.chat-fab-text {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.1px;
+  color: #FFFFFF !important;
+}
+@media (max-width: 600px) {
+  .chat-panel {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 74px !important;
+    width: calc(100vw - 20px) !important;
+    max-width: none !important;
+    height: min(74vh, 540px) !important;
+    border-radius: 18px !important;
+  }
+  .chat-fab {
+    left: 12px !important;
+    bottom: 12px !important;
+  }
+}
+
+/* منع انقصاص شريط الاقتراحات والإدخال مع تكبير خط التليفون */
+.chat-messages { min-height: 0; }
+.chat-quick-wrap, .chat-input-bar { flex-shrink: 0; }
+.chat-quick-bar { align-items: center; }
+.chat-chip { line-height: 1.35; }
+
+/* [TAG: CSS-CHATBOT-DARK] الوضع الداكن للمساعد */
+html[data-theme="dark"] .chat-panel {
+  background: var(--bg-card);
+  border-color: var(--green-border);
+  box-shadow: var(--shadow-md);
+}
+html[data-theme="dark"] .chat-messages {
+  background:
+    linear-gradient(rgba(14, 23, 21, 0.86), rgba(14, 23, 21, 0.92)),
+    url('../assets/chatbot-bg.jpg') center top / cover no-repeat;
+}
+html[data-theme="dark"] .chat-msg.bot {
+  background: rgba(29, 46, 42, 0.96);
+  color: var(--text-primary);
+  border-color: var(--green-border);
+}
+html[data-theme="dark"] .chat-msg.bot.alert-msg {
+  background: var(--danger-bg);
+  border-color: var(--danger-text);
+  color: var(--danger-text);
+}
+html[data-theme="dark"] .chat-quick-wrap,
+html[data-theme="dark"] .chat-quick-bar,
+html[data-theme="dark"] .chat-input-bar {
+  background: var(--bg-card);
+  border-top-color: var(--green-border);
+}
+html[data-theme="dark"] .chat-chip {
+  background: var(--bg-mist);
+  color: var(--green-teal);
+  border-color: var(--green-border);
+}
+html[data-theme="dark"] .chat-chip:hover { background: var(--green-soft); }
+html[data-theme="dark"] .chat-input-bar input {
+  background: var(--bg-mist);
+  color: var(--text-primary);
+  border-color: var(--green-border);
+}
+html[data-theme="dark"] .chat-input-bar input::placeholder { color: var(--text-muted); }
+html[data-theme="dark"] .sms-banner {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--green-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* الأسهم تفضل ظاهرة وثابتة دايماً فوق شريط الأسئلة */
+/* Arrows always visible, frosted-glass style (works in light and dark) */
+.chat-scroll-arrow {
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 2;
+  position: relative;
+  background: rgba(46, 90, 68, 0.42) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(1.2);
+  backdrop-filter: blur(7px) saturate(1.2);
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .chat-scroll-arrow {
+  background: rgba(40, 84, 62, 0.45) !important;
+  border-color: rgba(138, 224, 190, 0.35) !important;
+  color: #CFF5E5 !important;
+}

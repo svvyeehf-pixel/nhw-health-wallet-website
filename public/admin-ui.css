@@ -1,0 +1,81 @@
+/* admin-ui.css: PIN screen + phone-friendly admin panel (cards instead of wide tables, compact selects) */
+.adm-pin-card{max-width:380px;width:100%;text-align:center}
+.adm-pin-icon{width:56px;height:56px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);display:flex;align-items:center;justify-content:center;margin:0 auto .7rem;font-size:26px}
+.adm-pin-card h3{margin:0 0 .25rem;font-family:var(--font-heading);color:var(--navy-slate)}
+.adm-pin-card p{margin:0 0 1rem;font-size:.85rem;color:var(--text-muted)}
+.adm-pin-input{text-align:center;letter-spacing:.7rem;font-weight:800;font-size:1.3rem;direction:ltr;padding:.7rem}
+.adm-pin-err{min-height:1.3em;font-size:.84rem;font-weight:700;color:var(--danger-text);margin:.5rem 0}
+.adm-pin-actions{display:flex;gap:.5rem}.adm-pin-actions .btn{flex:1}
+#adm-gate{position:fixed;inset:0;z-index:10001;background:var(--bg-mist,#EAF2F0);display:flex;align-items:center;justify-content:center;padding:1rem}
+#adm-gate .modal-card{box-shadow:var(--shadow-sm)}
+select.form-control{padding:.4rem 1.9rem .4rem .7rem;font-size:.86rem;min-height:0;height:2.3rem;border-radius:10px;font-weight:600;background-color:#fff}
+@media (max-width:720px){
+  .header-actions{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-end}
+  .header-actions .btn-sm{padding:.3rem .65rem;font-size:.74rem}
+  .control-bar-inner{padding:0 1rem;gap:.5rem}
+  .control-bar-inner>strong{font-size:.88rem;line-height:1.5;flex:1 1 100%}
+  .control-bar-inner>div{flex:1 1 100%;justify-content:space-between}
+  .control-bar-inner select{flex:1;min-width:0;max-width:60%}
+  .container .table-wrap{overflow:visible}
+  .container table,.container thead,.container tbody,.container tr,.container td{display:block;width:100%}
+  .container thead{display:none}
+  .container tbody tr{background:#fff;border:1px solid var(--green-border);border-radius:14px;padding:.55rem .85rem;margin:.6rem 0;box-shadow:var(--shadow-xs)}
+  .container tbody td{border:0;padding:.38rem 0;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;font-size:.86rem;text-align:start}
+  .container tbody td::before{content:attr(data-label);flex:0 0 34%;max-width:34%;font-size:.76rem;font-weight:700;color:var(--text-muted)}
+  .container tbody td[colspan]::before{display:none}
+  .container tbody td[colspan]{display:block;text-align:center}
+  .container tbody td>*{min-width:0}
+  .container tbody td>div,.container tbody td>strong{text-align:end}
+  .container tbody td+td{border-top:1px dashed var(--bg-subtle)}
+  .container .card{padding:1rem}
+  .container .card-title{flex-wrap:wrap;gap:.4rem;font-size:1rem}
+  .container .grid-3{grid-template-columns:1fr 1fr;gap:.6rem}
+  .container .kpi-card{padding:.8rem}
+}
+html[data-theme="dark"] .container tbody tr{background:var(--bg-card)}
+html[data-theme="dark"] select.form-control{background-color:var(--bg-card)}
+@media (max-width:720px){
+  .container tbody td>*{flex:1 1 0;overflow-wrap:anywhere}
+  .container tbody td .badge{white-space:normal;max-width:100%}
+  .subnav-inner{flex-direction:column;align-items:stretch;overflow:visible;gap:.3rem}
+  .subnav-inner .tab-btn{width:100%;text-align:start;white-space:normal}
+}
+
+/* App font: El Messiri (free, OFL), bundled offline */
+@font-face{font-family:'El Messiri';src:url('fonts/ElMessiri.ttf') format('truetype');font-weight:400 700;font-display:swap}
+:root{--font-heading:'El Messiri',system-ui,sans-serif;--font-main:'El Messiri',system-ui,sans-serif}
+html,body,button,input,select,textarea{font-family:'El Messiri',system-ui,sans-serif}
+
+/* ===== Text-size friendly layout (system font scaling) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:anywhere;padding-bottom:calc(5.2rem + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,h4,p,li,td,th,label,small,.card,.card-title{overflow-wrap:anywhere;hyphens:auto}
+img,svg,video,canvas{max-width:100%;height:auto}
+svg,.icon,.close-btn,.chat-fab-bot-badge,.tour-q{flex:none}
+/* flex/grid children may shrink instead of pushing the layout wider */
+.card>*,.row>*,.list-row>*,[class*="-row"]>*,[class*="item"]>*{min-width:0}
+/* controls grow with the text instead of clipping it */
+button,.btn,input,select,textarea{height:auto;line-height:1.45}
+.btn,input,select,textarea{min-height:2.75em}
+.btn{white-space:normal;text-align:center;padding-block:.55em}
+input,select,textarea{padding-block:.5em;text-overflow:ellipsis;max-width:100%}
+input::placeholder,textarea::placeholder{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:.92em}
+.badge,.face-badge,[class*="badge"]{white-space:normal;max-width:100%;line-height:1.4;display:inline-block}
+table{max-width:100%}
+/* floating shortcuts: small calm pills, icon centred in its circle, text beside it */
+#tour-btn,.chat-fab{width:auto !important;height:auto !important;min-height:0 !important;white-space:nowrap;gap:.42rem !important;
+  padding:.3rem .78rem .3rem .4rem !important;font-size:.8rem !important;font-family:'El Messiri',system-ui,sans-serif !important;font-weight:600 !important;line-height:1.3 !important;
+  background:rgba(38,74,55,.58) !important;color:#FFFFFF !important;border:1px solid rgba(255,255,255,.32) !important;box-shadow:0 2px 10px rgba(20,45,32,.22) !important;
+  -webkit-backdrop-filter:blur(9px) saturate(1.25);backdrop-filter:blur(9px) saturate(1.25);
+  max-width:calc(50vw - 20px);overflow:hidden;align-items:center}
+#tour-btn:hover,.chat-fab:hover{background:rgba(38,74,55,.7) !important;transform:none !important}
+#tour-btn{bottom:12px !important;padding:.3rem .4rem .3rem .78rem !important}
+.chat-fab{bottom:12px !important}
+#tour-btn .tour-q,.chat-fab-bot-badge{width:22px !important;height:22px !important;border-radius:50% !important;background:rgba(255,255,255,.2) !important;border:1px solid rgba(255,255,255,.3) !important;
+  display:flex !important;align-items:center;justify-content:center;padding:0;flex:none;line-height:1;color:#FFFFFF !important}
+.chat-fab-bot-badge svg{width:13px !important;height:13px !important;display:block;margin:0;transform:translateY(1.4px)}
+#tour-btn .tour-q svg{width:13px !important;height:13px !important;display:block;margin:0}
+.chat-fab-text,#tour-btn .tour-lbl{transform:translateY(.8px)}
+.chat-fab-text,#tour-btn .tour-lbl{display:inline !important;font-size:inherit !important;color:inherit !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#medr-fab{bottom:56px !important;max-width:calc(100vw - 28px);white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;min-height:0 !important;font-size:.72rem !important;padding:.3rem .7rem !important;background:#EEF5F1 !important;color:#2E5A44 !important;border:1px solid #D2E4DA !important;box-shadow:0 2px 8px rgba(30,60,45,.10) !important;font-weight:600;display:inline-flex;align-items:center}
+#medr-fab .medr-ic{width:14px;height:14px}

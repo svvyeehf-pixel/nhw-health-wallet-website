@@ -1,0 +1,9 @@
+{
+  "version": 2, "framework": null, "buildCommand": "", "outputDirectory": "public",
+  "functions": { "api/index.js": { "includeFiles": "{data/seed_data.json,nhwsrv.js,nhwdb.js}", "maxDuration": 30 } },
+  "rewrites": [
+    { "source": "/php/api.php", "destination": "/api/index" },
+    { "source": "/api", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/index" }
+  ]
+}

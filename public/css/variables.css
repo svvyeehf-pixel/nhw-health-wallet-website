@@ -1,0 +1,460 @@
+/* ==========================================================================
+   ملف: css/variables.css
+   الوظيفة: خط عربي عريض وسلس ومريح للعين (Noto Sans Arabic) + ألوان التصميم المرجعي
+   + دعم أوضاع حجم الخط ووضع كبار السن
+   ========================================================================== */
+
+/* ### [القسم 1]: الخط العربي البسيط والمريح للعين (يعمل محلياً 100% بدون إنترنت) */
+@font-face {
+  font-family: 'NotoSansArabicLocal';
+  src: url('../assets/fonts/NotoSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NotoSansArabicLocal';
+  src: url('../assets/fonts/NotoSansArabic-Bold.ttf') format('truetype');
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+/* [TAG: CSS-THEME-COLORS-AND-FONTS] */
+:root {
+  /* ### [القسم 2]: العينات اللونية الهادئة */
+  --green-dark: #2E5A44;
+  --green-dark-hover: #234735;
+  --green-emerald: #4A8C7A;
+  --green-sage: #6E947F;
+  --navy-slate: #1C2C35;
+
+  --bg-main: #FFFFFF;
+  --bg-mist: #EAF2F0;
+  --bg-warm: #F4EFE6;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F2F7F5;
+  --green-soft: #E5F0EC;
+  --green-border: #D5E4DE;
+
+  --text-primary: #1C2C35;
+  --text-secondary: #4D6268;
+  --text-muted: #70858A;
+
+  --danger-bg: #FDF2F2;
+  --danger-border: #F2B8B5;
+  --danger-text: #A61C1C;
+  --warning-bg: #FDF8EC;
+  --warning-text: #9A5B0C;
+  --success-bg: #E8F5EE;
+  --success-text: #235A3E;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-xs: 0 2px 10px rgba(28, 44, 53, 0.05);
+  --shadow-sm: 0 8px 24px rgba(28, 44, 53, 0.08);
+
+  --font-heading: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-main: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  --header-height: 70px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  direction: rtl;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* أوضاع التحكم في حجم الخط من القائمة الجانبية */
+html.font-sm { font-size: 16.5px; }
+html.font-md { font-size: 18.5px; }
+html.font-lg { font-size: 21px; }
+
+/* وضع كبار السن: خط أكبر، أزرار أوسع، وتباين أوضح للعين */
+html.seniors-mode { font-size: 23px; }
+html.seniors-mode .btn { padding: 0.78rem 1.5rem; font-size: 1rem; }
+html.seniors-mode .form-control { padding: 0.78rem 1rem; font-size: 1rem; border-width: 2px; }
+html.seniors-mode .card { border-width: 1.5px; border-color: #B4CDC3; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-mist);
+  color: var(--text-primary);
+  line-height: 1.75;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .card-title, .portal-nav a, .tab-btn, .btn {
+  font-family: var(--font-heading);
+  letter-spacing: 0;
+}
+
+body.landing-page { background-color: var(--bg-main); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: var(--font-main); font-size: 0.95rem; }
+
+.bidi-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.icon { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; }
+
+/* ### [القسم 6]: كلاسات خط Lateef بجميع أوزانه (200 - 800) */
+.lateef-extralight { font-family: var(--font-main); font-weight: 200; font-style: normal; }
+.lateef-light      { font-family: var(--font-main); font-weight: 300; font-style: normal; }
+.lateef-regular    { font-family: var(--font-main); font-weight: 400; font-style: normal; }
+.lateef-medium     { font-family: var(--font-main); font-weight: 500; font-style: normal; }
+.lateef-semibold   { font-family: var(--font-main); font-weight: 600; font-style: normal; }
+.lateef-bold       { font-family: var(--font-main); font-weight: 700; font-style: normal; }
+.lateef-extrabold  { font-family: var(--font-main); font-weight: 800; font-style: normal; }
+
+/* ### [تطبيق خط Lateef على كل عناصر الموقع والشات بوت والنوافذ بالكامل] */
+html, body, h1, h2, h3, h4, h5, h6, p, a, span, div, label,
+button, input, select, textarea, table, th, td,
+.chat-panel, .chat-fab, .chat-header-title, .chat-header-sub,
+.chat-msg, .chat-chip, .chat-input-bar input, .sms-banner,
+.side-drawer, .drawer-link, .drawer-pill, .modal-card, .badge, .toast {
+  font-family: var(--font-main) !important;
+}
+h1, h2, h3, h4, .card-title, .chat-header-title, .btn { font-family: var(--font-heading) !important; }
+h1 { font-weight: 800; }
+h2, h3, .card-title, .chat-header-title { font-weight: 700; }
+.portal-nav a, .tab-btn, .btn, label, th { font-weight: 600; }
+body, p, td, .chat-msg { font-weight: 400; }
+
+
+/* [TAG: CSS-DARK-MODE] الوضع الليلي المريح للعين */
+html[data-theme="dark"] {
+  --bg-page: #0E1715;
+  --bg-card: #162320;
+  --bg-mist: #1D2E2A;
+  --bg-subtle: #243833;
+  --bg-cream: #182622;
+  --navy-slate: #ECF4F1;
+  --text-primary: #ECF4F1;
+  --text-secondary: #B7CCC5;
+  --text-muted: #8CA69E;
+  --green-dark: #4EA388;
+  --green-teal: #62B89C;
+  --green-soft: #254039;
+  --green-border: #2C4841;
+  --danger-bg: #361C20;
+  --danger-text: #FF9BA5;
+  --warning-bg: #332917;
+  --warning-text: #F7CA79;
+  --success-bg: #18362B;
+  --success-text: #8AE0BE;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+html[data-theme="dark"] .top-header,
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .control-bar,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .side-drawer,
+html[data-theme="dark"] .doctor-card,
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] footer {
+  background: var(--bg-card) !important;
+  border-color: var(--green-border) !important;
+  color: var(--text-primary);
+}
+html[data-theme="dark"] .hero-section,
+html[data-theme="dark"] .hero {
+  background: linear-gradient(155deg, #13211E 0%, #192C27 100%) !important;
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .form-control {
+  background: #101B18 !important;
+  color: #ECF4F1 !important;
+  border-color: #2E4B44 !important;
+}
+html[data-theme="dark"] .upload-modern-card {
+  background: linear-gradient(180deg, #1A2B27 0%, #14221E 100%) !important;
+  border-color: #34564E !important;
+}
+html[data-theme="dark"] .upload-icon-badge,
+html[data-theme="dark"] .upload-preview-wrap {
+  background: #101B18 !important;
+  border-color: #2E4B44 !important;
+}
+html[data-theme="dark"] table th {
+  background: #1D332D !important;
+  color: #ECF4F1 !important;
+}
+html[data-theme="dark"] table td {
+  border-color: #243934 !important;
+  color: #DFECE7;
+}
+html[data-theme="dark"] .menu-toggle-btn,
+html[data-theme="dark"] .theme-toggle-btn {
+  background: #1D2E2A !important;
+  border-color: #2E4B44 !important;
+  color: #ECF4F1 !important;
+}
+html[data-theme="dark"] .btn-soft,
+html[data-theme="dark"] .btn-outline {
+  background: #1D2E2A !important;
+  color: #ECF4F1 !important;
+  border-color: #34564E !important;
+}
+html[data-theme="dark"] .drawer-link {
+  background: #1B2C28 !important;
+  color: #ECF4F1 !important;
+  border-color: #2B453E !important;
+}
+html[data-theme="dark"] .drawer-pill-group {
+  background: #121F1C !important;
+}
+html[data-theme="dark"] .drawer-pill.active {
+  background: #2C5547 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .chat-panel {
+  background: #12241D !important;
+  border-color: #2A4F3E !important;
+}
+html[data-theme="dark"] .chat-header {
+  background: #1B3B2E !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .chat-messages {
+  background-color: #0F1F18 !important;
+}
+html[data-theme="dark"] .chat-messages::before {
+  opacity: 0.16 !important;
+  filter: brightness(0.72) contrast(1.05);
+}
+html[data-theme="dark"] .chat-msg.bot {
+  background: rgba(24, 51, 39, 0.94) !important;
+  color: #EDF6F2 !important;
+  border: 1px solid #2E5A44 !important;
+}
+html[data-theme="dark"] .chat-msg.user {
+  background: #2E5A44 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .chat-quick-wrap,
+html[data-theme="dark"] .chat-input-bar {
+  background: #12241D !important;
+  border-color: #234435 !important;
+}
+html[data-theme="dark"] .chat-chip {
+  background: #1C3A2D !important;
+  color: #D7EFE3 !important;
+  border-color: #2E5A44 !important;
+}
+html[data-theme="dark"] .chat-chip:hover {
+  background: #274F3D !important;
+}
+html[data-theme="dark"] .chat-scroll-arrow {
+  background: #244B3A !important;
+  border-color: #397058 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .chat-fab {
+  background: rgba(52,98,72,.5) !important;
+  border-color: rgba(255,255,255,.3) !important;
+  color: #FFFFFF !important;
+  -webkit-backdrop-filter: blur(9px) saturate(1.25);
+  backdrop-filter: blur(9px) saturate(1.25);
+}
+html[data-theme="dark"] .chat-fab .chat-fab-text {
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .brand-logo img {
+  filter: none;
+}
+
+/* [TAG: CSS-MOBILE-RESPONSIVE] سلاسة فائقة على التليفون ووضع الموبايل أبليكيشن */
+html, body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, input, select {
+  touch-action: manipulation;
+}
+.theme-toggle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--green-border);
+  background: var(--bg-mist);
+  color: var(--navy-slate);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background 0.15s ease, color 0.15s ease;
+}
+.theme-toggle-btn:hover {
+  background: var(--green-soft);
+  transform: translateY(-1px);
+}
+.theme-toggle-btn:active { transform: scale(0.94); }
+
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 0.55rem 0.75rem !important;
+    gap: 0.45rem !important;
+  }
+  .brand-logo img {
+    height: 36px !important;
+    max-width: 145px !important;
+  }
+  .header-actions {
+    gap: 0.35rem !important;
+  }
+  .header-actions .btn {
+    padding: 0.42rem 0.65rem !important;
+    font-size: 0.8rem !important;
+    min-height: 38px;
+  }
+  .container {
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+  }
+  .grid-2, .grid-3, .form-grid, .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .form-group.full { grid-column: auto !important; }
+  .modal-card {
+    width: calc(100vw - 20px) !important;
+    max-height: 88vh !important;
+    padding: 1rem !important;
+    border-radius: 16px !important;
+  }
+  .side-drawer {
+    width: min(86vw, 330px) !important;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .subnav-inner {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .subnav-inner::-webkit-scrollbar { display: none; }
+}
+
+/* [TAG: CSS-DARK-MODE-BUTTONS-FIX] منع تحول أي زر للون أبيض في الوضع الليلي */
+html[data-theme="dark"] .btn-navy {
+  background: #1F4435 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #356B55 !important;
+}
+html[data-theme="dark"] .btn-navy:hover {
+  background: #2A5B47 !important;
+}
+html[data-theme="dark"] .btn-primary {
+  background: #2E6650 !important;
+  color: #FFFFFF !important;
+  border-color: #3E8267 !important;
+}
+html[data-theme="dark"] .btn-primary:hover {
+  background: #3A7D63 !important;
+}
+html[data-theme="dark"] .btn-emerald,
+html[data-theme="dark"] .btn-sage {
+  background: #285C47 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .badge {
+  background: #1E382E !important;
+  color: #D9F2E7 !important;
+  border-color: #2E5A44 !important;
+}
+html[data-theme="dark"] .badge-success {
+  background: #1B4232 !important;
+  color: #9EE8C8 !important;
+}
+html[data-theme="dark"] .badge-danger {
+  background: #421F24 !important;
+  color: #FFB0B9 !important;
+}
+html[data-theme="dark"] .sub-navbar {
+  background: #173328 !important;
+  border-color: #2A5241 !important;
+}
+html[data-theme="dark"] .subnav-arrow-btn {
+  background: #1E4032 !important;
+  color: #ECF4F1 !important;
+  border-color: #32634F !important;
+}
+
+html[data-theme="dark"] .toast {
+  background: #1B3B2E !important;
+  color: #FFFFFF !important;
+  border: 1px solid #4EA388 !important;
+}
+html[data-theme="dark"] .subnav-reveal-fab {
+  background: #1F4435 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #3C7A61 !important;
+}
+html[data-theme="dark"] .sub-navbar.moh-theme {
+  background: #163026 !important;
+}
+html[data-theme="dark"] .tab-btn.active {
+  background: #2E6650 !important;
+  color: #FFFFFF !important;
+}
+
+/* [TAG: CSS-DARK-MODE-CARDS-SECTIONS] توحيد ألوان بطاقات الأطباء والخدمات والأقسام في الوضع الليلي */
+html[data-theme="dark"] .section-band.white {
+  background: #0E1715 !important;
+}
+html[data-theme="dark"] .section-band.mist {
+  background: #121F1C !important;
+}
+html[data-theme="dark"] .hero-reference {
+  background: linear-gradient(155deg, #111F1B 0%, #172B25 100%) !important;
+}
+html[data-theme="dark"] .doctor-showcase-card,
+html[data-theme="dark"] .doctor-card-body,
+html[data-theme="dark"] .service-card {
+  background: #162320 !important;
+  border-color: #2C4841 !important;
+  color: #ECF4F1 !important;
+}
+html[data-theme="dark"] .doctor-showcase-card h4,
+html[data-theme="dark"] .doctor-card-body h4 {
+  color: #ECF4F1 !important;
+}
+html[data-theme="dark"] .doctor-showcase-card p,
+html[data-theme="dark"] .doctor-card-body p {
+  color: #B7CCC5 !important;
+}
+html[data-theme="dark"] .auth-segmented {
+  background: #101C19 !important;
+}
+html[data-theme="dark"] .auth-seg-btn.active {
+  background: #244B3A !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .active-patient-box {
+  background: #162822 !important;
+  border-color: #325C4C !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+}
+html[data-theme="dark"] .active-patient-name {
+  color: #F2FAF6 !important;
+}
+html[data-theme="dark"] .active-patient-disease {
+  background: #1E3B30 !important;
+  color: #9EE8C8 !important;
+  border-color: #346954 !important;
+}

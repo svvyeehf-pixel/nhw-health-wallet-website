@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>لوحة المريض والمرافق العائلي — المحفظة الصحية القومية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="admin-ui.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="محفظة صحية">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="tour.css">
+  <script src="server-config.js"></script>
+  <script src="app.js"></script>
+</head>
+<body class="lateef-regular">
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <button class="menu-toggle-btn" onclick="toggleSideDrawer()" aria-label="فتح القائمة الجانبية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي" title="تفعيل الوضع الليلي">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="index.html" class="brand-logo"><img src="assets/logo.svg" alt="المحفظة الصحية القومية"></a>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" onclick="openQrSessionModal()" data-i18n="pat_btn_qr">بطاقة QR الخاصة بي</button>
+        <button class="btn btn-danger btn-sm" onclick="openModal('emergency-modal')" data-i18n="pat_btn_emerg">بطاقة الطوارئ</button>
+        <a href="index.html" class="btn btn-navy btn-sm" data-i18n="btn_logout">خروج</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التبويبات المنفصل مع سهم فتح/إغلاق وإخفاء تلقائي عند التمرير للأسفل -->
+  <div id="subnav-shell" class="subnav-shell">
+    <div class="subnav-bar-wrap">
+      <button class="subnav-arrow-btn" onclick="toggleSubNavCollapse()" aria-label="طي أو فتح قائمة الأقسام">
+        <span data-i18n="subnav_sections">الأقسام</span>
+        <span id="subnav-arrow-icon">▴</span>
+      </button>
+      <nav id="portal-subnav" class="sub-navbar">
+        <div class="subnav-inner">
+          <button class="tab-btn active" data-tab="tab-dashboard" data-i18n="pat_tab_dash">1. لوحة المتابعة</button>
+          <button class="tab-btn" data-tab="tab-records" data-i18n="pat_tab_rec">2. السجل الطبي</button>
+          <button class="tab-btn" data-tab="tab-meds" data-i18n="pat_tab_meds">3. أدويتي والتنبيهات</button>
+          <button class="tab-btn" data-tab="tab-family" data-i18n="pat_tab_fam">4. المرافق العائلي</button>
+          <button class="tab-btn" data-tab="tab-audit" data-i18n="pat_tab_audit">5. سجل الوصول</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div class="control-bar">
+    <div class="control-bar-inner">
+      <!-- [TAG: HTML-ACTIVE-PATIENT-BOX] مربع الملف النشط الخاص بالمريض فقط (بدون قائمة منسدلة) -->
+      <div class="active-patient-wrap">
+        <span class="active-patient-label" data-i18n="pat_active_file">الملف النشط:</span>
+        <div id="active-patient-box" class="active-patient-box">
+          <span class="active-patient-dot"></span>
+          <div class="active-patient-info">
+            <span id="active-patient-name" class="active-patient-name">—</span>
+            <span id="active-patient-disease" class="active-patient-disease">—</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="btn btn-soft btn-sm" onclick="triggerInsulinReminder()" data-i18n="pat_test_sms">اختبار تذكير الأنسولين (SMS)</button>
+        <button class="btn btn-primary btn-sm" onclick="openQrSessionModal()" data-i18n="pat_show_qr">عرض / توليد QR للطبيب</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. لوحة المتابعة الرئيسية -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="card">
+          <div class="card-title">
+            <span>رمز الجلسة <span class="bidi-ltr">(QR / OTP)</span></span>
+            <span id="otp-status-badge" class="badge nowrap"></span>
+          </div>
+          <div class="otp-box" style="cursor:pointer;" onclick="openQrSessionModal()" title="اضغط لفتح بطاقة QR الكاملة">
+            <div>
+              <div style="font-size:0.84rem;color:var(--text-secondary);">كود الشيفت الحالي</div>
+              <div id="otp-code-display" class="otp-code">------</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">اضغط لتحديد حالتك وفتح QR</div>
+            </div>
+            <div id="qr-svg-container"></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.9rem;">
+            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openQrSessionModal()">فتح بطاقة QR</button>
+            <button class="btn btn-danger btn-sm" style="flex:1;" onclick="revokeOtp()">إنهاء الجلسة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>جرعات الأنسولين والأدوية اليوم</span></div>
+          <div id="today-doses-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>ملخص الحالة الحيوية</span></div>
+          <div id="vital-summary"></div>
+        </div>
+      </div>
+
+      <!-- حاسبة قياس السكر -->
+      <div class="card">
+        <div class="card-title">
+          <span>حاسبة ومتابعة نسبة السكر في الدم</span>
+          <span class="badge badge-success"><span class="status-dot"></span>إشعار SMS للهواتف القديمة</span>
+        </div>
+        <form id="glucose-form" class="form-grid" style="margin-bottom:1.1rem;">
+          <div class="form-group">
+            <label>نسبة السكر الحالية <span class="bidi-ltr">(mg/dL)</span></label>
+            <input id="glucose-value-input" type="number" min="30" max="600" class="form-control" required placeholder="مثال: 265">
+          </div>
+          <div class="form-group">
+            <label>وقت القياس</label>
+            <select id="glucose-context-select" class="form-control">
+              <option value="صائم">صائم</option>
+              <option value="بعد الأكل بساعتين">بعد الأكل بساعتين</option>
+              <option value="عشوائي">عشوائي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>هاتف رسائل SMS</label>
+            <input id="glucose-phone-input" type="tel" class="form-control" placeholder="010xxxxxxxx">
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">فحص وتسجيل القياس</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الوقت</th><th>القراءة</th><th>النوع</th><th>التقييم</th><th>إشعار SMS</th></tr>
+            </thead>
+            <tbody id="glucose-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. السجل الطبي الموحد -->
+    <section id="tab-records" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>السجل الطبي الموحد</span></div>
+        <div class="filter-pills">
+          <button class="btn btn-primary btn-sm filter-pill" onclick="setRecordFilter('الكل', this)">الكل</button>
+          <button class="btn btn-soft btn-sm filter-pill" onclick="setRecordFilter('روشتة إلكترونية', this)">الروشتات</button>
+          <button class="btn btn-soft btn-sm filter-pill" onclick="setRecordFilter('تحاليل معملية', this)">التحاليل</button>
+          <button class="btn btn-soft btn-sm filter-pill" onclick="setRecordFilter('أشعة تشخيصية', this)">الأشعات</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>التاريخ</th><th>النوع</th><th>التفاصيل</th><th>المحافظة</th><th>المنشأة</th><th>الطبيب</th></tr>
+            </thead>
+            <tbody id="records-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. أدويتي والتنبيهات (مبسط وخفيف جداً) -->
+    <section id="tab-meds" class="tab-panel">
+      <div id="patient-drug-safety-audit" style="margin-bottom:1rem;"></div>
+
+      <div class="grid-2" style="margin-bottom:1.25rem;align-items:start;">
+        <div class="card">
+          <div class="card-title"><span>إضافة دواء أو أنسولين</span><span class="badge">فحص تلقائي</span></div>
+          <form id="add-med-form" class="form-grid">
+            <div class="form-group full">
+              <label>اسم الدواء</label>
+              <input id="manual-med-name" name="name" class="form-control" required placeholder="مثال: أنسولين لانتوس أو كتافلام">
+            </div>
+            <div id="manual-med-warning" class="critical-alert form-group full" style="display:none;margin:0;flex-direction:column;align-items:flex-start;"></div>
+            <div class="form-group"><label>الجرعة</label><input name="dosage" class="form-control" required placeholder="قرص / 12 وحدة"></div>
+            <div class="form-group"><label>وقت المنبه</label><input name="time" type="time" class="form-control" value="09:00" required></div>
+            <div class="form-group full"><label>المدة</label><input name="duration" class="form-control" required placeholder="مستمر / 7 أيام"></div>
+            <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">إضافة للجدول</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>إعدادات التنبيهات (مبسطة)</span></div>
+          <form id="alert-settings-form">
+            <div class="form-group" style="margin-bottom:0.8rem;">
+              <label>وقت التذكير المسبق</label>
+              <select id="set-lead-minutes" class="form-control">
+                <option value="0">في الموعد</option>
+                <option value="10">قبل 10 دقائق</option>
+                <option value="15">قبل 15 دقيقة</option>
+                <option value="30">قبل 30 دقيقة</option>
+              </select>
+            </div>
+
+            <label class="toggle-item">
+              <span class="toggle-title">رسائل SMS للهواتف القديمة</span>
+              <span class="toggle-switch"><input id="set-sms" type="checkbox"><span class="toggle-slider"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span class="toggle-title">تنبيه المرافق العائلي</span>
+              <span class="toggle-switch"><input id="set-companion" type="checkbox"><span class="toggle-slider"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span class="toggle-title">تذكير الاستشارة القادمة</span>
+              <span class="toggle-switch"><input id="set-visit" type="checkbox"><span class="toggle-slider"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span class="toggle-title">إشعار فوري عند فتح الملف</span>
+              <span class="toggle-switch"><input id="set-access" type="checkbox"><span class="toggle-slider"></span></span>
+            </label>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;width:100%;">حفظ الإعدادات</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div class="card-title"><span>جدول الأدوية النشطة</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الدواء</th><th>الجرعة</th><th>المنبه</th><th>المدة</th><th>المصدر</th><th>إجراء</th></tr></thead>
+            <tbody id="meds-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>سجل رسائل SMS الصادرة</span>
+          <button class="btn btn-soft btn-sm" onclick="triggerInsulinReminder()">إرسال تذكير تجريبي</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الوقت</th><th>الهاتف</th><th>النوع</th><th>الرسالة</th><th>الحالة</th></tr></thead>
+            <tbody id="sms-logs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. المرضى والمرافق العائلي -->
+    <section id="tab-family" class="tab-panel">
+      <div id="family-cards-grid" class="grid-3"></div>
+    </section>
+
+    <!-- 5. سجل الخصوصية والوصول -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>سجل الخصوصية والوصول</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>الطبيب</th><th>المنشأة</th><th>المصادقة</th><th>الإجراء</th></tr></thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/api.js"></script>
+  <script src="face-local.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="js/drug_safety.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="lib/face-api.js"></script>
+  <script src="face.js"></script>
+  <script src="enroll.js"></script>
+  <script src="lib/JsBarcode.all.min.js"></script>
+  <script src="barcode.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="reminders.js"></script>
+  <script src="nav.js"></script>
+  <script src="admin-ui.js"></script>
+  <script src="doctor-flow.js"></script>
+  <script src="extras.js"></script>
+  <script src="tour.js"></script>
+</body>
+</html>

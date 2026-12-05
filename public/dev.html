@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>منطقة المطورين | المحفظة الصحية القومية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="scan.css">
+  <link rel="stylesheet" href="admin-ui.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="محفظة صحية">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="tour.css">
+  <script src="server-config.js"></script>
+  <script src="app.js"></script>
+</head>
+<body class="lateef-regular">
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <button class="menu-toggle-btn" onclick="toggleSideDrawer()" aria-label="فتح القائمة الجانبية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="index.html" class="brand-logo"><img src="assets/logo.svg" alt="المحفظة الصحية القومية"></a>
+      </div>
+      <div class="header-actions"><a href="index.html" class="btn btn-outline btn-sm">الرئيسية</a></div>
+    </div>
+  </header>
+
+  <main class="container scan-main">
+    <section class="scan-privacy" role="note">
+      <strong>منطقة المطورين - فريق المشروع فقط</strong>
+      <p>حالة الخادم وواجهة الـ API وسجل العمليات. الدخول بكود الفريق.</p>
+    </section>
+
+    <section class="card scan-card" id="dev-auth">
+      <h2 class="card-title">دخول المطورين</h2>
+      <form id="dev-auth-form" autocomplete="off">
+        <div class="form-group">
+          <label for="dev-code">كود الفريق</label>
+          <input id="dev-code" class="form-control" dir="ltr" style="text-align:center;font-weight:700;letter-spacing:1px" placeholder="NHW-XXXX-XXXX-XXXX" required>
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit">دخول</button>
+      </form>
+    </section>
+
+    <div id="dev-panel" hidden>
+      <section class="card scan-card">
+        <h2 class="card-title">حالة الخادم</h2>
+        <div id="dev-stats" class="dev-grid"></div>
+      </section>
+
+      <section class="card scan-card">
+        <h2 class="card-title">عنوان الـ API</h2>
+        <p class="scan-hint" id="dev-api-url" dir="ltr" style="text-align:center;word-break:break-all"></p>
+        <div id="dev-qr" style="text-align:center"></div>
+        <p class="scan-hint">الموقع والتطبيق يعملان من نفس الخادم ونفس قاعدة البيانات.</p>
+      </section>
+
+      <section class="card scan-card">
+        <h2 class="card-title">مفتاح Gemini (قراءة الروشتات)</h2>
+        <p class="scan-hint" id="dev-gemini-status"></p>
+        <form id="dev-gemini-form" autocomplete="off">
+          <div class="form-group">
+            <label for="dev-gemini-key">مفتاح AI Studio (يبدأ بـ AIza أو AQ.)</label>
+            <input id="dev-gemini-key" class="form-control" dir="ltr" style="text-align:center" placeholder="AIza... / AQ....">
+          </div>
+          <button class="btn btn-outline" style="width:100%" type="submit">حفظ المفتاح على الخادم</button>
+        </form>
+      </section>
+
+      <section class="card scan-card">
+        <h2 class="card-title" id="dev-who">قاعدة البيانات (عرض الطبيب)</h2>
+        <div id="dev-db" class="dev-logs"></div>
+      </section>
+
+      <section class="card scan-card">
+        <h2 class="card-title">سجل التعديلات</h2>
+        <div id="dev-changes" class="dev-logs"></div>
+      </section>
+
+      <section class="card scan-card">
+        <h2 class="card-title">إضافة مريض بصورة وجهه (بموافقته)</h2>
+        <p class="scan-hint">يُحسب رقم التعريف من الصورة على جهازك ولا تُحفظ الصورة نفسها. يظهر الشخص بعدها عند المسح السريع بالوجه.</p>
+        <form id="dev-add-form" autocomplete="off">
+          <div class="form-group"><input id="da-name" class="form-control" placeholder="الاسم الكامل" required></div>
+          <div class="form-group"><input id="da-phone" class="form-control" dir="ltr" placeholder="الهاتف"></div>
+          <div class="form-group"><input id="da-address" class="form-control" placeholder="العنوان"></div>
+          <div class="form-group"><input id="da-blood" class="form-control" dir="ltr" placeholder="فصيلة الدم مثل O+"></div>
+          <div class="form-group"><input id="da-chronic" class="form-control" placeholder="الأمراض (مفصولة بفاصلة)"></div>
+          <div class="form-group"><input id="da-allergy" class="form-control" placeholder="الحساسية (مفصولة بفاصلة)"></div>
+          <div class="form-group"><input id="da-card" class="form-control" dir="ltr" placeholder="رقم كارت الدم (اختياري)"></div>
+          <div class="form-group"><input id="da-photo" type="file" accept="image/*" class="form-control" required></div>
+          <label class="face-consent"><input type="checkbox" id="da-consent"><span>هذا الشخص وافق صراحةً على استخدام وجهه لهذه الميزة.</span></label>
+          <div class="face-msg" id="da-msg"></div>
+          <button class="btn btn-primary" style="width:100%" type="submit">إضافة</button>
+        </form>
+      </section>
+
+      <section class="card scan-card">
+        <h2 class="card-title">أحدث عمليات المسح</h2>
+        <div id="dev-scans" class="dev-logs"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="face-local.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="lib/face-api.js"></script>
+  <script src="face.js"></script>
+  <script src="dev.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="nav.js"></script>
+  <script src="admin-ui.js"></script>
+  <script src="doctor-flow.js"></script>
+  <script src="extras.js"></script>
+  <script src="tour.js"></script>
+</body>
+</html>

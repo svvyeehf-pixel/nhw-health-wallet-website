@@ -1,0 +1,60 @@
+/* app.css: mobile-app layer for the National Health Wallet (does not change site logic) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+body{touch-action:manipulation;-webkit-touch-callout:none;overflow-x:hidden;max-width:100vw}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,.btn,.tab-btn,.service-card,.menu-toggle-btn,.theme-toggle-btn{-webkit-user-select:none;user-select:none}
+img{-webkit-user-drag:none}
+
+/* header logo: keep the whole SVG visible (was cropped at 145px max-width) */
+.brand-logo{height:auto!important}
+.brand-logo img{height:auto!important;width:min(165px,44vw)!important;max-width:none!important}
+@media (max-width:360px){.brand-logo img{width:130px!important}}
+
+/* nothing may overflow the screen */
+*,*::before,*::after{box-sizing:border-box}
+.hero-grid>*,.form-grid>*,.grid-2>*,.grid-3>*,.card,.modal-card,.modal-body,.form-group,.field{min-width:0}
+input,select,textarea{max-width:100%;min-width:0}
+img,video,canvas,svg{max-width:100%}
+pre,code{white-space:pre-wrap;word-break:break-word}
+@media (max-width:480px){.hero-copy h1{font-size:2rem!important}}
+
+/* inputs at 16px so Android never zooms on focus; comfortable tap targets */
+@media (max-width:768px){
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+ .btn,.tab-btn,.auth-seg-btn,.close-btn{min-height:42px}
+ .close-btn{width:40px!important;height:40px!important}
+}
+
+/* press feedback + smooth motion (disabled by the in-app motion switch) */
+.btn,.tab-btn,.auth-seg-btn,.menu-toggle-btn,.theme-toggle-btn,.service-card{transition:transform .14s ease,background .18s ease,box-shadow .18s ease,color .18s ease}
+.btn:active,.tab-btn:active,.auth-seg-btn:active,.menu-toggle-btn:active,.theme-toggle-btn:active{transform:scale(.96)}
+.service-card:active{transform:scale(.985)}
+html:not(.no-motion) body{animation:nhwPage .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nhwPage{from{opacity:0}to{opacity:1}}
+html:not(.no-motion) .modal-card,html:not(.no-motion) .modal-content{animation:nhwPop .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nhwPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+html:not(.no-motion) .toast.show{animation:nhwToast .28s ease both}
+@keyframes nhwToast{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){html:not(.no-motion) body{animation:none}}
+
+/* app splash */
+#nhw-splash{position:fixed;inset:0;z-index:99999;background:#F2F7F5;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease,visibility .35s}
+#nhw-splash img{width:min(260px,70vw);height:auto;animation:nhwSplash .9s ease both}
+#nhw-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes nhwSplash{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+html[data-theme="dark"] #nhw-splash{background:#0f1a16}
+
+/* consent checkbox: clear, large, aligned */
+.face-consent{display:flex;align-items:flex-start;gap:12px;margin:12px 0;font-weight:700;line-height:1.7}
+.face-consent input[type=checkbox]{flex:0 0 auto;width:24px;height:24px;min-width:24px;margin-top:4px;accent-color:#2e5a45}
+.face-consent span{flex:1}
+
+/* prescription AI scan (doctor page) */
+.rx-scan-box{border:1.5px dashed var(--green-border,#D5E4DE);border-radius:14px;padding:12px;margin:0 0 14px;background:var(--bg-subtle,#F7FAF9)}
+.rx-scan-head b{display:block;font-size:.98rem}
+.rx-scan-head small{display:block;color:var(--text-muted,#70858A);margin:2px 0 10px;line-height:1.6}
+.rx-scan-table{width:100%;border-collapse:collapse;font-size:.85rem;background:#fff;border-radius:10px;overflow:hidden}
+.rx-scan-table th{background:var(--green-dark,#2E5A44);color:#fff;padding:7px 8px;text-align:right}
+.rx-scan-table td{padding:7px 8px;border-bottom:1px solid var(--green-border,#D5E4DE);vertical-align:top}
+.rx-scan-table tr:last-child td{border-bottom:0}

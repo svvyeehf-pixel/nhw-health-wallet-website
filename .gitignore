@@ -1,0 +1,6 @@
+node_modules/
+data/store.json
+data/exports/
+.env*
+.vercel/
+*.bak

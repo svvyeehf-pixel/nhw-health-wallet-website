@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>بانل الإدارة ووزارة الصحة (Admin Panel) — المحفظة الصحية القومية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="admin-ui.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="محفظة صحية">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="tour.css">
+  <script src="server-config.js"></script>
+  <script src="app.js"></script>
+</head>
+<body class="lateef-regular">
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <button class="menu-toggle-btn" onclick="toggleSideDrawer()" aria-label="فتح القائمة الجانبية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي" title="تفعيل الوضع الليلي">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="index.html" class="brand-logo"><img src="assets/logo.svg" alt="المحفظة الصحية القومية"></a>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-soft btn-sm" onclick="exportPatientsToExcelCsv()" data-i18n="moh_export_pat">تصدير المرضى (Excel)</button>
+        <button class="btn btn-soft btn-sm" onclick="exportDoctorsToExcelCsv()" data-i18n="moh_export_doc">تصدير الأطباء (Excel)</button>
+        <a href="index.html" class="btn btn-navy btn-sm" data-i18n="btn_logout">خروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="subnav-shell" class="subnav-shell">
+    <div class="subnav-bar-wrap">
+      <button class="subnav-arrow-btn" onclick="toggleSubNavCollapse()" aria-label="طي أو فتح الأقسام"><span data-i18n="subnav_sections">الأقسام</span><span id="subnav-arrow-icon">▴</span></button>
+      <nav id="portal-subnav" class="sub-navbar moh-theme">
+    <div class="subnav-inner">
+      <button class="tab-btn active" data-tab="tab-examinations" data-i18n="moh_tab_exams">1. سجل المعاينات الحي (Dual-OTP)</button>
+      <button class="tab-btn" data-tab="tab-epi" data-i18n="moh_tab_epi">2. الترصد الوبائي اللحظي</button>
+      <button class="tab-btn" data-tab="tab-verify-hub" data-i18n="moh_tab_verify">3. اعتماد الأطباء وأكوادهم</button>
+      <button class="tab-btn" data-tab="tab-facilities" data-i18n="moh_tab_fac">4. المنشآت والتدقيق الأمني</button>
+    </div>
+  </nav>
+    </div>
+  </div>
+
+  <div class="control-bar">
+    <div class="control-bar-inner">
+      <strong style="color:var(--navy-slate);" data-i18n="moh_banner_title">بانل الإدارة ووزارة الصحة — غرفة القيادة والحوكمة (Admin Panel)</strong>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <label for="moh-gov-filter" style="font-weight:700;font-size:0.9rem;color:var(--green-dark);" data-i18n="moh_scope_label">نطاق الرصد:</label>
+        <select id="moh-gov-filter" class="form-control"></select>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. سجل المعاينات الحي (يظهر أي دكتور دخل عاين أي مريض بـ Dual-OTP) -->
+    <section id="tab-examinations" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="moh_exams_title">سجل المعاينات الحي — توثيق دخول الأطباء لملفات المرضى</span>
+          <span class="badge badge-success"><span class="status-dot"></span><span data-i18n="moh_exams_badge">توثيق Dual-OTP مباشر</span></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="moh_th_dt">التاريخ والوقت</th><th data-i18n="moh_th_doc_otp">الطبيب (وكوده الثابت)</th><th data-i18n="moh_th_pat_otp">المريض (وكود الجلسة)</th><th data-i18n="moh_th_gov_fac">المحافظة والمنشأة</th><th data-i18n="moh_th_details">تفاصيل المعاينة</th></tr>
+            </thead>
+            <tbody id="admin-examinations-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. الترصد الوبائي اللحظي -->
+    <section id="tab-epi" class="tab-panel">
+      <div class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="moh_kpi_wallets">إجمالي المحافظ الصحية النشطة</div>
+          <div id="kpi-wallets" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="moh_kpi_docs">الأطباء المعتمدون رقمياً</div>
+          <div id="kpi-doctors" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="moh_kpi_rx">الروشتات الإلكترونية الصادرة</div>
+          <div id="kpi-prescriptions" class="kpi-value">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="moh_epi_title">جدول الإنذار المبكر — رصد لحظي مجهول الهوية (ICD-10)</span>
+          <span class="badge" data-i18n="moh_epi_badge">خصوصية كاملة للمرضى</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="moh_th_icd">التصنيف المرضي (ICD-10)</th><th data-i18n="moh_th_gov">المحافظة</th><th data-i18n="moh_th_cases">الحالات المرصودة</th><th data-i18n="moh_th_trend">الاتجاه</th><th data-i18n="moh_th_alert">مستوى الإنذار</th></tr>
+            </thead>
+            <tbody id="epi-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. مركز اعتماد الأطباء وأكواد OTP الثابتة -->
+    <section id="tab-verify-hub" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span data-i18n="moh_verify_title">إدارة واعتماد الأطباء وأكواد OTP الخاصة بهم</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="moh_th_doc_spec">الطبيب والتخصص</th><th data-i18n="moh_th_otp">كود الطبيب (OTP)</th><th data-i18n="moh_th_gov_fac">المحافظة والمنشأة</th><th data-i18n="moh_th_docs">المستندات الإلزامية</th><th data-i18n="moh_th_status">الحالة</th><th data-i18n="moh_th_decision">القرار</th></tr>
+            </thead>
+            <tbody id="moh-doctors-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. المنشآت والتدقيق الأمني -->
+    <section id="tab-facilities" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span data-i18n="moh_fac_title">متابعة الربط المشفر اللحظي للمنشآت الصحية</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="moh_th_fac_name">اسم المنشأة</th><th data-i18n="moh_th_fac_type">النوع</th><th data-i18n="moh_th_gov">المحافظة</th><th data-i18n="moh_th_enc">بروتوكول التشفير</th><th data-i18n="moh_th_link">حالة الربط</th></tr>
+            </thead>
+            <tbody id="moh-facilities-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="face-local.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="js/drug_safety.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/moh.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="nav.js"></script>
+  <script src="admin-ui.js"></script>
+  <script src="doctor-flow.js"></script>
+  <script src="extras.js"></script>
+  <script src="tour.js"></script>
+</body>
+</html>

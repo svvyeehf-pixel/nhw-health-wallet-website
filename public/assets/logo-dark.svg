@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" width="340" height="72" role="img" aria-label="المحفظة الصحية القومية">
+  <defs>
+    <linearGradient id="shieldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EC2A0"/>
+      <stop offset="100%" stop-color="#2E6E56"/>
+    </linearGradient>
+  </defs>
+  <!-- أيقونة الدرع الصحي المشفر (الوضع الليلي — بدون خلفية بيضاء) -->
+  <g transform="translate(274, 8)">
+    <rect x="0" y="0" width="56" height="56" rx="16" fill="#1C382D" stroke="#4EA388" stroke-width="1.6"/>
+    <path d="M28 10 L43 16 V28 C43 37.5 36.5 44.5 28 47.5 C19.5 44.5 13 37.5 13 28 V16 Z" fill="url(#shieldDark)"/>
+    <path d="M28 20 V34 M21 27 H35" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="42" cy="14" r="5" fill="#7EE0B2" stroke="#1C382D" stroke-width="2"/>
+  </g>
+  <!-- النص العربي والإنجليزي واضح ومضيء على الخلفية الغامقة -->
+  <text x="262" y="34" text-anchor="end" font-family="'Lateef', 'Noto Sans Arabic', sans-serif" font-size="30" font-weight="700" fill="#F2FAF6" textLength="248" lengthAdjust="spacingAndGlyphs">المحفظة الصحية القومية</text>
+  <text x="262" y="54" text-anchor="end" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.4" fill="#8CD4B8">NATIONAL HEALTH WALLET</text>
+</svg>
