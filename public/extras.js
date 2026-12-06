@@ -26,6 +26,20 @@
     }
     return out;
   }
+  async function thumbsFromFiles(files, max) {
+    var out = [];
+    for (var i = 0; i < files.length && i < max; i++) {
+      try {
+        var url = URL.createObjectURL(files[i]), img = new Image();
+        await new Promise(function (ok, no) { img.onload = ok; img.onerror = no; img.src = url; });
+        var w = img.naturalWidth, h = img.naturalHeight, sc = Math.min(1, 240 / Math.max(w, h)), c = document.createElement('canvas');
+        c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        var u = c.toDataURL('image/jpeg', 0.6); if (u.length <= 110000) out.push(u);
+      } catch (x) {}
+    }
+    return out;
+  }
   // pending face data attached to the next register_* call (descriptors only, images are never sent or stored)
   var pending = { patient: null, doctor: null };
   var origApi = null;
@@ -42,6 +56,7 @@
             var d = await descriptorsFromFiles(f.files, 4);
             if (!d.length) return { ok: false, message: 'لم يتم العثور على وجه واضح في الصور. جرّب صوراً أوضح أو احذفها.' };
             payload.face_descriptors = d; payload.face_consent = true;
+            payload.face_photos = await thumbsFromFiles(f.files, 4);
           }
         }
         if (action === 'register_doctor') {
@@ -107,15 +122,28 @@
     var form = document.getElementById('register-patient-form');
     if (!form || document.getElementById('x-pat-face-box')) return !!form;
     var btn = form.querySelector('button[type=submit]');
-    var box = el('<div id="x-pat-face-box" class="form-group full" style="border:1px dashed var(--green-border,#b9d8c6);border-radius:12px;padding:.8rem;">' +
-      '<label style="font-weight:800;">بصمة وجه سريعة (اختياري)</label>' +
-      '<div style="font-size:.8rem;color:#6b7280;margin:.25rem 0 .5rem;">ارفع من صورة إلى 4 صور لوجهك من زوايا مختلفة. تُستخدم للتعرف السريع في الطوارئ فقط. تُحفظ بصمة رقمية فقط ولا تُحفظ الصور، ويمكنك حذفها في أي وقت.</div>' +
-      '<input id="x-pat-face-files" type="file" accept="image/*" multiple class="form-control">' +
-      '<label style="display:flex;gap:.5rem;align-items:flex-start;margin-top:.5rem;font-size:.85rem;"><input id="x-pat-face-consent" type="checkbox"> <span>أوافق صراحةً على إنشاء بصمة وجه رقمية لي لاستخدامها في التعرف الطارئ.</span></label>' +
+    var box = el('<div id="x-pat-face-box" class="form-group full">' +
+      '<label>بصمة وجه سريعة (اختياري)</label>' +
+      '<div class="upload-drop-box">' +
+      '<input id="x-pat-face-files" class="upload-input-hidden" type="file" accept="image/*" multiple>' +
+      '<label for="x-pat-face-files" class="upload-modern-card">' +
+      '<span class="upload-icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span>' +
+      '<span class="upload-card-text"><span class="upload-card-title">إرفاق من 1 إلى 4 صور لوجهك</span><span class="upload-card-hint">من زوايا مختلفة • تُستخدم للمسح السريع فقط</span></span>' +
+      '</label>' +
+      '<div id="x-pat-face-thumbs" class="x-face-thumbs"></div>' +
+      '<button type="button" id="x-pat-face-clear" class="btn btn-soft btn-sm" style="display:none;margin-top:8px;">حذف الصور</button>' +
+      '</div>' +
+      '<label class="x-face-consent"><input id="x-pat-face-consent" type="checkbox"> <span>أوافق صراحةً على إنشاء بصمة وجه رقمية لي للتعرف الطارئ. تُحفظ البصمة وصور مصغرة تظهر للطبيب عند المسح السريع، ويمكنك حذفها في أي وقت.</span></label>' +
       '<div style="font-size:.78rem;color:#b45309;margin-top:.5rem;">' + NOTE + '</div></div>');
-    btn.parentNode.insertBefore(box, btn);
-    var ff = document.getElementById('x-pat-face-files');
-    ff.addEventListener('change', function () { if (ff.files.length > 4) { toast('الحد الأقصى 4 صور. سيتم استخدام أول 4 فقط.'); } });
+    btn.parentNode.parentNode.insertBefore(box, btn.parentNode);
+    var ff = document.getElementById('x-pat-face-files'), th = document.getElementById('x-pat-face-thumbs'), cl = document.getElementById('x-pat-face-clear');
+    ff.addEventListener('change', function () {
+      if (ff.files.length > 4) { toast('الحد الأقصى 4 صور. سيتم استخدام أول 4 فقط.'); }
+      th.innerHTML = '';
+      Array.prototype.slice.call(ff.files, 0, 4).forEach(function (f) { var im = new Image(); im.src = URL.createObjectURL(f); im.alt = 'صورة وجه'; th.appendChild(im); });
+      cl.style.display = ff.files.length ? '' : 'none';
+    });
+    cl.addEventListener('click', function () { ff.value = ''; th.innerHTML = ''; cl.style.display = 'none'; });
     return true;
   }
   function patchDoctorRegister() {

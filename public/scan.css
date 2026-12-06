@@ -54,3 +54,20 @@
 .sr-photo{width:76px;height:76px;border-radius:18px;object-fit:cover;border:2px solid var(--green-border,#cfe3d8);box-shadow:0 2px 8px rgba(15,61,46,.18);flex:none}
 
 .sr-card{padding:.2rem 0 1rem;border-bottom:1px solid var(--green-border,#dbe8e0);margin-bottom:.8rem}.sr-card:last-child{border-bottom:0}.sr-emerg{display:inline-block;margin:.2rem 0 .6rem;padding:.15rem .6rem;border-radius:999px;background:#fdecec;color:#a12626;font-size:.78rem;font-weight:700}
+/* v19: long names never push the blood badge; badge keeps a fixed size on the left */
+.sr-head{flex-wrap:nowrap;align-items:center}
+.sr-id{flex:1 1 0;min-width:0}
+.sr-name{overflow-wrap:anywhere;word-break:break-word;line-height:1.35}
+.sr-sub{overflow-wrap:anywhere}
+.sr-blood{flex:none;min-width:58px;max-width:84px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;direction:ltr;white-space:nowrap}
+.sr-blood small{direction:rtl}
+.sr-photos{display:flex;gap:8px;flex-wrap:wrap;margin:.4rem 0 .6rem}
+.sr-photos img{width:64px;height:64px;object-fit:cover;border-radius:14px;border:2px solid var(--green-border,#cfe3d8)}
+/* v19b: photo and blood badge share the first row, the name gets the full width below */
+.sr-head{flex-wrap:wrap;justify-content:space-between;row-gap:.5rem}
+.sr-head .sr-photo{order:1}
+.sr-head .sr-blood{order:2}
+.sr-head .sr-id{order:3;flex:1 0 100%}
+.sr-name{font-size:1.15rem}
+.sr-head:not(:has(.sr-photo)) .sr-id{order:1;flex:1 1 0}
+.sr-head:not(:has(.sr-photo)) .sr-blood{order:2}

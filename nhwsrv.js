@@ -238,7 +238,7 @@ function emergencySummary(p) {
   // EMERGENCY data only (not the full record): identity, photo, blood, allergies, chronic diseases, emergency contact, address.
   const bc = p.blood_card || {};
   return {
-    id: p.id, photo: '', full_name: p.full_name, age: p.age || '',
+    id: p.id, photo: ((p.face && p.face.consent && p.face.photos && p.face.photos[0]) || ''), photos: ((p.face && p.face.consent && Array.isArray(p.face.photos)) ? p.face.photos.slice(0, 4) : []), full_name: p.full_name, age: p.age || '',
     blood_type: p.blood_type, phone: p.phone, governorate: p.governorate, address: p.address || '',
     blood_card: p.blood_card ? { card_no: bc.card_no, donor: !!bc.donor, last_donation: bc.last_donation || '', rh: bc.rh || p.blood_type } : null,
     emergency_contact: { name: bc.emergency_contact || '', phone: bc.emergency_phone || '' },
@@ -292,7 +292,7 @@ const actions = {
     };
     const fd = descList(i.face_descriptors, 4);
     if (fd.length && i.face_consent === true) {
-      p.face = { descriptor: fd[0], extra: fd.slice(1), consent: true, enrolled_at: now.dt, enrolled_by: 'تسجيل ذاتي (بصمة رقمية فقط، بدون حفظ الصور)' };
+      p.face = { descriptor: fd[0], extra: fd.slice(1), consent: true, enrolled_at: now.dt, enrolled_by: 'تسجيل ذاتي (بصمة رقمية + صور مصغرة بموافقة المريض)', photos: (Array.isArray(i.face_photos) ? i.face_photos : []).slice(0, 4).map(validPhoto).filter(Boolean) };
       p.audit_logs.unshift({ datetime: now.dt, doctor: 'المريض نفسه', doctor_otp: '—', governorate: gov, facility: 'بوابة التسجيل الذاتي', auth_method: 'موافقة صريحة', action: 'تفعيل بصمة الوجه السريعة (' + fd.length + ' صورة، تُحفظ البصمة الرقمية فقط)' });
     }
     store.patients.push(p); store.active_patient_id = newId; saveStore();

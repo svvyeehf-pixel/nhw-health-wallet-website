@@ -114,7 +114,7 @@ function renderMedsAndSettings(p) {
   if (auditBox && typeof auditPatientMedicationProfile === 'function') {
     const findings = auditPatientMedicationProfile(p);
     if (!findings.length) {
-      auditBox.innerHTML = `<div class="card" style="padding:0.75rem 1rem;background:var(--success-bg);border-color:#BFE2CE;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;"><span style="font-size:0.87rem;font-weight:700;color:var(--success-text);"><span class="status-dot" style="margin-inline-end:6px;"></span>فحص السلامة الدوائية: أدويتك الحالية متوافقة وآمنة.</span><button type="button" class="close-btn" style="width:24px;height:24px;font-size:0.85rem;" onclick="this.parentElement.remove()">×</button></div>`;
+      auditBox.innerHTML = `<div class="card" style="padding:0.75rem 1rem;background:var(--success-bg);border-color:#BFE2CE;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;"><span style="font-size:0.87rem;font-weight:700;color:var(--success-text);"><span class="status-dot" style="margin-inline-end:6px;"></span>فحص السلامة الدوائية: أدويتك الحالية متوافقة وآمنة.</span><button type="button" class="close-btn" style="width:24px;height:24px;font-size:0.85rem;" onclick="this.parentElement.remove()"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
     } else {
       auditBox.innerHTML = findings.map(f => `
         <div class="critical-alert" style="margin-bottom:0.65rem;">

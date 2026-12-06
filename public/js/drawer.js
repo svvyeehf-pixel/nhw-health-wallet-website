@@ -66,7 +66,7 @@ const UI_STRINGS = {
     drawer_nav_label: 'التنقل الأساسي',
     drawer_emergency: 'بطاقة الطوارئ الذكية',
     drawer_chatbot: 'المساعد الصحي المحلي',
-    drawer_font_label: 'حجم الخط واللوجو (وعداد التكبير)',
+    drawer_font_label: 'حجم الخط',
     font_sm: 'صغير',
     font_md: 'عادي',
     font_lg: 'كبير',
@@ -93,7 +93,7 @@ const UI_STRINGS = {
     m_pat_rel_label: 'هل معك مرافق؟',
     m_pat_chronic_label: 'حساسية أو مرض مزمن (اختياري)',
     m_pat_ref_doc_label: 'دكتورك الخاص أو دكتور المستشفى (اختياري)',
-    m_pat_ref_doc_ph: 'مثال: د. هشام رزق — مستشفى دمياط العام',
+    m_pat_ref_doc_ph: 'مثال: د. كريم النجار — مستشفى دمياط العام',
     m_pat_age_label: 'العمر',
     m_pat_rx_label: 'صورة الروشتة (اختياري)',
     m_upload_rx_cta: 'إرفاق صورة الروشتة',
@@ -203,7 +203,7 @@ const UI_STRINGS = {
     verify_title: 'Verify Physician by Syndicate ID or Name',
     verify_badge: 'Verified Registry',
     verify_btn: 'Verify Now',
-    verify_placeholder: 'Example: EG-MED-00000 or Hisham...',
+    verify_placeholder: 'Example: EG-MED-00000 or Karim...',
     footer_text: 'National Secure Patient Health Wallet System — All Rights Reserved',
     drawer_title: 'Quick Controls & Accessibility',
     drawer_nav_label: 'Navigation',
@@ -236,7 +236,7 @@ const UI_STRINGS = {
     m_pat_rel_label: 'Account Type',
     m_pat_chronic_label: 'Allergies or Chronic Conditions (Optional)',
     m_pat_ref_doc_label: 'Personal / Hospital Doctor (Optional)',
-    m_pat_ref_doc_ph: 'e.g., Dr. Hisham Rizk — General Hospital',
+    m_pat_ref_doc_ph: 'e.g., Dr. Karim Al-Naggar — General Hospital',
     m_pat_age_label: 'Age',
     m_pat_rx_label: 'Prescription Photo (Optional)',
     m_upload_rx_cta: 'Attach Prescription Image',
@@ -332,7 +332,7 @@ function initSideDrawer() {
     <aside id="side-drawer" class="side-drawer" aria-label="Side Controls">
       <div class="drawer-header">
         <strong data-i18n="drawer_title" style="color:var(--navy-slate);font-size:0.98rem;">قائمة التحكم والوصول السريع</strong>
-        <button class="close-btn" onclick="toggleSideDrawer(false)" aria-label="Close">×</button>
+        <button class="close-btn" onclick="toggleSideDrawer(false)" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="drawer-body">
         <div>
@@ -344,13 +344,12 @@ function initSideDrawer() {
         </div>
 
         <div>
-          <span class="drawer-section-label" data-i18n="drawer_font_label">حجم الخط واللوجو (وعداد التكبير)</span>
+          <span class="drawer-section-label" data-i18n="drawer_font_label">حجم الخط واللوجو</span>
           <div class="drawer-pill-group">
             <button class="drawer-pill" data-font="font-sm" data-i18n="font_sm" onclick="setFontSize('font-sm')">صغير</button>
             <button class="drawer-pill active" data-font="font-md" data-i18n="font_md" onclick="setFontSize('font-md')">عادي</button>
             <button class="drawer-pill" data-font="font-lg" data-i18n="font_lg" onclick="setFontSize('font-lg')">كبير</button>
           </div>
-          <!-- عداد حجم الخط الرقمي (- 18px + وسلايدر) -->
           <div class="font-counter-box">
             <div class="font-counter-row">
               <button type="button" class="font-step-btn" onclick="stepFontPx(-1)" aria-label="تصغير الخط">−</button>
@@ -411,7 +410,7 @@ function syncFontCounterUI(px) {
   const valEl = document.getElementById('font-px-counter');
   const slider = document.getElementById('font-px-slider');
   if (valEl) valEl.textContent = `${px}px`;
-  if (slider) slider.value = px;
+  if (slider) { slider.value = px; slider.style.setProperty('--fill', ((px - 14) / 12 * 100) + '%'); }
 }
 
 function applyCustomFontPx(px, notify = true) {

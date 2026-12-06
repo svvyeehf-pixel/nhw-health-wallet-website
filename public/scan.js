@@ -95,9 +95,10 @@
     var tel = String(p.phone || '').replace(/[^0-9+]/g, '');
     var ec = p.emergency_contact || {}, etel = String(ec.phone || '').replace(/[^0-9+]/g, '');
     return '<div class="sr-card">' +
-      '<div class="sr-head">' + (p.photo ? '<img class="sr-photo" alt="" src="' + esc(p.photo) + '">' : '') + '<div><div class="sr-name">' + esc(p.full_name) + '</div><div class="sr-sub">' + esc(p.id) + (p.age ? ' · ' + esc(p.age) + ' سنة' : '') + (p.governorate ? ' · ' + esc(p.governorate) : '') + '</div></div>' +
+      '<div class="sr-head">' + (p.photo ? '<img class="sr-photo" alt="" src="' + esc(p.photo) + '">' : '') + '<div class="sr-id"><div class="sr-name">' + esc(p.full_name) + '</div><div class="sr-sub">' + esc(p.id) + (p.age ? ' · ' + esc(p.age) + ' سنة' : '') + (p.governorate ? ' · ' + esc(p.governorate) : '') + '</div></div>' +
       '<div class="sr-blood"><small>فصيلة الدم</small>' + esc(p.blood_type) + '</div></div>' +
       '<div class="sr-emerg">بيانات طوارئ فقط</div>' +
+      (p.photos && p.photos.length > 1 ? '<div class="sr-photos">' + p.photos.map(function (u) { return '<img alt="" src="' + esc(u) + '">'; }).join('') + '</div>' : '') +
       '<div class="sr-sec"><h4>الحساسية</h4>' + chips(p.allergies, 'warn') + '</div>' +
       '<div class="sr-sec"><h4>الأمراض المزمنة</h4>' + chips(p.chronic_diseases) + '</div>' +
       (p.blood_card ? '<div class="sr-sec"><h4>كارت الدم</h4><span class="sr-sub">' + esc(p.blood_card.card_no || '') + (p.blood_card.donor ? ' · متبرع' : '') + (p.blood_card.last_donation ? ' · آخر تبرع ' + esc(p.blood_card.last_donation) : '') + '</span></div>' : '') +

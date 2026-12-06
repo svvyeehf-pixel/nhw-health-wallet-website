@@ -47,3 +47,10 @@ Demo doctor/patient codes are managed from the developer area and are not part o
   are returned by any endpoint).
 - `state` API calls require a valid credential; unauthenticated calls get a minimal
   demo payload.
+
+## Limitations (demo / graduation prototype)
+- All patient, doctor and OTP data in this repo is mock data. Demo access codes are not published here; set your own seed and `NHW_DEV_CODE`.
+- OTP codes are static demo codes without real expiry or rate limiting; SMS is mocked.
+- No end-to-end encryption: data is stored as JSON or in Postgres. Do not use real patient data.
+- Face matching is a prototype: on-device descriptors (face-api.js) with consented thumbnails; it is not clinical-grade identification.
+- Drug-interaction checks use a small demo list, not a medical database.

@@ -107,7 +107,7 @@ function initLocalChatbot() {
     <div id="sms-phone-banner" class="sms-banner" role="alert">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
         <strong id="sms-banner-title" style="font-size:0.86rem;">SMS Alert</strong>
-        <button onclick="document.getElementById('sms-phone-banner').classList.remove('show')" style="background:none;border:none;cursor:pointer;font-weight:700;">×</button>
+        <button onclick="document.getElementById('sms-phone-banner').classList.remove('show')" style="background:none;border:none;cursor:pointer;font-weight:700;"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div id="sms-banner-body" style="font-size:0.85rem;line-height:1.5;"></div>
     </div>
@@ -124,7 +124,7 @@ function initLocalChatbot() {
           <div id="chat-header-title" class="chat-header-title"></div>
           <div id="chat-header-sub" class="chat-header-sub"></div>
         </div>
-        <button class="chat-close" onclick="toggleLocalChat()" aria-label="Close">×</button>
+        <button class="chat-close" onclick="toggleLocalChat()" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div id="chat-messages" class="chat-messages"></div>

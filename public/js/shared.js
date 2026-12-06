@@ -172,7 +172,7 @@ function injectSharedModals() {
             <h3 data-i18n="m_pat_title" style="color:var(--navy-slate);font-size:1.1rem;">بوابة دخول وتسجيل المريض</h3>
             <p data-i18n="m_pat_sub" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.15rem;">تسجيل سريع ومبسط بخطوات خفيفة</p>
           </div>
-          <button class="close-btn" onclick="closeModal('register-modal')" aria-label="Close">×</button>
+          <button class="close-btn" onclick="closeModal('register-modal')" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
 
         <div class="auth-segmented">
@@ -245,7 +245,7 @@ function injectSharedModals() {
             </div>
             <div class="form-group full">
               <label data-i18n="m_pat_ref_doc_label">دكتورك الخاص أو دكتور المستشفى (اختياري)</label>
-              <input name="referring_doctor" class="form-control" data-i18n-placeholder="m_pat_ref_doc_ph" placeholder="مثال: د. هشام رزق — مستشفى دمياط العام">
+              <input name="referring_doctor" class="form-control" data-i18n-placeholder="m_pat_ref_doc_ph" placeholder="مثال: د. كريم النجار — مستشفى دمياط العام">
             </div>
             <div class="form-group full">
               <label data-i18n="m_pat_rx_label">صورة الروشتة (اختياري)</label>
@@ -283,7 +283,7 @@ function injectSharedModals() {
             <h3 data-i18n="m_doc_title" style="color:var(--navy-slate);font-size:1.1rem;">بوابة الطبيب — دخول أو تسجيل جديد</h3>
             <p data-i18n="m_doc_sub" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.15rem;">اختر تسجيل دخول كطبيب قديم أو إنشاء حساب طبيب جديد</p>
           </div>
-          <button class="close-btn" onclick="closeModal('doctor-register-modal')" aria-label="Close">×</button>
+          <button class="close-btn" onclick="closeModal('doctor-register-modal')" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
 
         <div class="auth-segmented">
@@ -337,7 +337,7 @@ function injectSharedModals() {
           </div>
           <div class="form-group">
             <label data-i18n="m_doc_syn_label">رقم القيد النقابي</label>
-            <input name="syndicate_id" class="form-control" required pattern="[A-Za-z0-9-]{4,20}" placeholder="EG-MED-10009">
+            <input name="syndicate_id" class="form-control" required pattern="[A-Za-z0-9-]{4,20}" placeholder="EG-MED-90123">
           </div>
           <div class="form-group full">
             <label data-i18n="m_doc_degree_label">صورة شهادة الطب</label>
@@ -392,7 +392,7 @@ function injectSharedModals() {
       <div class="modal-card" style="max-width:460px;">
         <div class="modal-header">
           <h3 id="doc-modal-name" style="color:var(--navy-slate);font-size:1.1rem;"></h3>
-          <button class="close-btn" onclick="closeModal('doctor-profile-modal')" aria-label="Close">×</button>
+          <button class="close-btn" onclick="closeModal('doctor-profile-modal')" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <div id="doc-modal-body"></div>
       </div>
@@ -406,7 +406,7 @@ function injectSharedModals() {
             <h3 style="color:var(--navy-slate);font-size:1.08rem;">بطاقة QR / OTP الخاصة بالمريض</h3>
             <p style="font-size:0.8rem;color:var(--text-muted);">يتغير الكود مع كل شيفت طبي حسب الطبيب المعالج</p>
           </div>
-          <button class="close-btn" onclick="closeModal('qr-session-modal')" aria-label="Close">×</button>
+          <button class="close-btn" onclick="closeModal('qr-session-modal')" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <div id="qr-modal-status" class="badge badge-warning" style="margin-bottom:0.85rem;">في انتظار دخول الطبيب للشيفت الحالي</div>
         <div id="qr-modal-svg" style="display:flex;justify-content:center;margin-bottom:0.75rem;"></div>
@@ -431,7 +431,7 @@ function injectSharedModals() {
       <div class="modal-card">
         <div class="modal-header">
           <h3 class="title-with-icon" style="color:var(--danger-text);">${icon('alert')} <span data-i18n="drawer_emergency">بطاقة الطوارئ الذكية</span></h3>
-          <button class="close-btn" onclick="closeModal('emergency-modal')" aria-label="Close">×</button>
+          <button class="close-btn" onclick="closeModal('emergency-modal')" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <div id="emergency-card-body"></div>
       </div>
@@ -442,7 +442,7 @@ function injectSharedModals() {
       <div class="modal-card" style="max-width:560px;text-align:center;">
         <div class="modal-header" style="text-align:start;">
           <h3 id="img-preview-title" style="color:var(--navy-slate);font-size:1.05rem;">معاينة المرفق</h3>
-          <button class="close-btn" onclick="closeModal('image-preview-modal')" aria-label="Close">×</button>
+          <button class="close-btn" onclick="closeModal('image-preview-modal')" aria-label="Close"><svg class="x-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <img id="img-preview-full" src="" alt="معاينة" style="max-width:100%;max-height:70vh;border-radius:12px;border:1px solid var(--green-border);object-fit:contain;">
       </div>
