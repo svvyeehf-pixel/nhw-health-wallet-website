@@ -151,3 +151,62 @@ html body input.font-range{direction:ltr}
 .upload-card-title{font-size:calc(8px + .3rem)!important;line-height:1.35}
 .upload-card-hint,.upload-card-text small,.upload-card-text span+span{font-size:calc(6px + .28rem)!important;line-height:1.35}
 .x-face-consent,.x-face-consent span{font-size:calc(7px + .28rem)!important;line-height:1.5}
+
+/* invisible scrollbars (scrolling still works) */
+html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important;scrollbar-color:transparent transparent!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0!important;height:0!important;background:transparent!important;display:none!important}
+
+/* site-wide background: app icon + name, fixed and centered; glass cards */
+.scan-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:.35em;padding:0 4vw;font-size:min(10vw,16vh,160px);opacity:.22;transform:translateZ(0);will-change:transform;color:var(--green-dark,#1E4233);overflow:hidden}
+.scan-bg img{height:1.6em;width:auto;flex:none}
+.scan-bg span{font-family:var(--font-heading);font-weight:800;line-height:1;white-space:nowrap}
+html[data-theme="dark"] .scan-bg{opacity:.3;color:#fff}
+@media (max-aspect-ratio:1/1){.scan-bg{flex-direction:column;gap:.25em;font-size:min(13vw,6.5vh);opacity:.36}html[data-theme="dark"] .scan-bg{opacity:.38}.scan-bg img{height:4.2em}}
+body .card,body .kpi-card,body .service-card,body .doctor-card{background-color:rgba(255,255,255,.4)!important;-webkit-backdrop-filter:blur(7px) saturate(1.5);backdrop-filter:blur(7px) saturate(1.5);border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 32px rgba(30,66,51,.14),inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-theme="dark"] body .card,html[data-theme="dark"] body .kpi-card,html[data-theme="dark"] body .service-card,html[data-theme="dark"] body .doctor-card{background-color:rgba(14,18,17,.4)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="dark"] body .hero-section,html[data-theme="dark"] body .hero,html[data-theme="dark"] body .hero-reference,html[data-theme="dark"] body .section-band.mist,html[data-theme="dark"] body .section-band.white,html[data-theme="dark"] body .section-band.warm,body .hero-section,body .hero,body .hero-reference,body .section-band.mist,body .section-band.white,body .section-band.warm{background:transparent!important}
+
+/* glass everywhere */
+body .card,body .kpi-card,body .service-card,body .doctor-card,body .doctor-showcase-card,body .otp-box,body .active-patient-box,body .upload-modern-card,body .modal-card,body .top-header,body .control-bar-inner,body .sub-navbar,body .table-wrap,body .scan-card,body .scan-privacy,body .side-drawer{background-color:rgba(255,255,255,.5)!important;background-image:none!important;-webkit-backdrop-filter:blur(9px) saturate(1.5)!important;backdrop-filter:blur(9px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 8px 28px rgba(30,66,51,.12),inset 0 1px 0 rgba(255,255,255,.65)!important}
+body .modal-card,body .side-drawer{background-color:rgba(255,255,255,.78)!important}
+body .top-header{background-color:rgba(255,255,255,.7)!important;border-radius:0!important}
+body .table-wrap,body .card .card,body .card .table-wrap,body .card .otp-box,body .card .active-patient-box,body .card .upload-modern-card,body .card .kpi-card{box-shadow:none!important}
+html[data-theme="dark"] body .card,html[data-theme="dark"] body .kpi-card,html[data-theme="dark"] body .service-card,html[data-theme="dark"] body .doctor-card,html[data-theme="dark"] body .doctor-showcase-card,html[data-theme="dark"] body .otp-box,html[data-theme="dark"] body .active-patient-box,html[data-theme="dark"] body .upload-modern-card,html[data-theme="dark"] body .modal-card,html[data-theme="dark"] body .top-header,html[data-theme="dark"] body .control-bar-inner,html[data-theme="dark"] body .sub-navbar,html[data-theme="dark"] body .table-wrap,html[data-theme="dark"] body .scan-card,html[data-theme="dark"] body .scan-privacy,html[data-theme="dark"] body .side-drawer{background-color:rgba(14,18,17,.5)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html[data-theme="dark"] body .modal-card,html[data-theme="dark"] body .side-drawer{background-color:rgba(14,18,17,.8)!important}
+html[data-theme="dark"] body .top-header{background-color:rgba(10,12,11,.72)!important}
+html[data-theme="dark"] body .table-wrap,html[data-theme="dark"] body .card .card,html[data-theme="dark"] body .card .table-wrap,html[data-theme="dark"] body .card .otp-box,html[data-theme="dark"] body .card .active-patient-box,html[data-theme="dark"] body .card .upload-modern-card,html[data-theme="dark"] body .card .kpi-card{box-shadow:none!important}
+body .modal-backdrop{background:rgba(0,0,0,.25)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body .sub-navbar,body .sub-navbar.doctor-theme,body .sub-navbar.moh-theme{background-color:rgba(46,102,80,.82)!important;border:1px solid rgba(255,255,255,.3)!important}
+html[data-theme="dark"] body .sub-navbar,html[data-theme="dark"] body .sub-navbar.doctor-theme,html[data-theme="dark"] body .sub-navbar.moh-theme{background-color:rgba(28,58,47,.78)!important}
+
+/* header wrap on phones: action buttons must never be clipped */
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: wrap !important; }
+  .header-actions { flex: 1 1 100% !important; justify-content: center !important; width: 100%; }
+  .header-actions .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+}
+
+/* tabs strip: neutral glass, readable labels, solid active tab */
+html body .sub-navbar,html body .sub-navbar.doctor-theme,html body .sub-navbar.moh-theme{background-color:rgba(255,255,255,.5)!important;background-image:none!important;-webkit-backdrop-filter:blur(9px) saturate(1.5)!important;backdrop-filter:blur(9px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 8px 28px rgba(30,66,51,.12),inset 0 1px 0 rgba(255,255,255,.65)!important}
+html body .sub-navbar .tab-btn{color:#1f3a30!important;background:transparent!important}
+html body .sub-navbar .tab-btn:hover{background:rgba(46,102,80,.14)!important;color:#12281f!important}
+html body .sub-navbar .tab-btn.active{background:#2e6650!important;color:#fff!important}
+html[data-theme="dark"] body .sub-navbar,html[data-theme="dark"] body .sub-navbar.doctor-theme,html[data-theme="dark"] body .sub-navbar.moh-theme{background-color:rgba(14,18,17,.5)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html[data-theme="dark"] body .sub-navbar .tab-btn{color:#e4ece8!important;background:transparent!important}
+html[data-theme="dark"] body .sub-navbar .tab-btn:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+html[data-theme="dark"] body .sub-navbar .tab-btn.active{background:#3f8a6b!important;color:#fff!important}
+
+/* header v2: no logo, one row: actions on one side, theme toggle + menu on the other */
+html body .top-header .brand-logo{display:none!important}
+html body .top-header .header-inner{flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:.45rem!important}
+html body .top-header .header-start{flex:0 0 auto!important;gap:.4rem!important}
+html body .top-header .header-actions{flex:1 1 auto!important;width:auto!important;min-width:0;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:.3rem!important}
+html body .top-header .header-actions .btn{flex:0 1 auto!important;min-width:0;white-space:nowrap}
+@media (max-width:640px){
+  html body .top-header .header-inner{padding:.5rem .55rem!important}
+  html body .top-header .header-actions .btn{padding:.38rem .5rem!important;font-size:.72rem!important;min-height:36px}
+  html body .top-header .menu-toggle-btn,html body .top-header .theme-toggle-btn{width:36px;height:36px;flex:0 0 auto}
+}
+
+/* header v3: action buttons on the far edge */
+html body .top-header .header-actions{flex:0 1 auto!important;margin-inline-start:auto!important;justify-content:flex-end!important}

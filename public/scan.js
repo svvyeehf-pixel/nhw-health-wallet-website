@@ -15,7 +15,7 @@
       var res = await apiRequest('doctor_login', { syndicate_id: v });
       if (!res.ok) return showToast('كود الطبيب غير صحيح.');
       if (res.doctor.status !== 'معتمد') return showToast('الحساب لم يُعتمد بعد، المسح السريع للأطباء المعتمدين فقط.');
-      if (!res.doctor.demo && String(res.doctor.doctor_otp) !== v) return showToast('أدخل كود الطبيب (OTP) وليس رقم القيد.');
+      if (!res.doctor.demo && String(res.doctor.doctor_otp) !== v) return showToast('أدخل كود الطبيب وليس رقم القيد.');
       doctorOtp = v; $('scan-auth').hidden = true;
       showToast('مرحباً ' + res.doctor.name);
       var mode = $('scan-mode');

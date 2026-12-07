@@ -30,7 +30,7 @@ function renderConsultationWorkspace() {
   }
   workspace.style.display = 'block';
 
-  const doc = APP_STATE.active_doctor;
+  const doc = APP_STATE.active_doctor || (APP_STATE.doctors && APP_STATE.doctors[0]);
   document.getElementById('doc-critical-banner').innerHTML = `
     ${icon('alert')}
     <span>
@@ -136,7 +136,9 @@ function openArchiveRxModal(rxNumber = '') {
 }
 
 function renderDoctorCredentials() {
-  const doc = APP_STATE.active_doctor;
+  const doc = APP_STATE.active_doctor || (APP_STATE.doctors && APP_STATE.doctors[0]);
+  if (!doc) return;
+  doc.documents = doc.documents || {};
   document.getElementById('doc-credentials-box').innerHTML = `
     <div class="grid-3">
       <div class="card"><div class="card-title">1. كود OTP الثابت للطبيب</div><span class="badge badge-success bidi-ltr">${doc.demo ? 'حساب تجريبي' : escapeHtml(doc.doctor_otp)}</span></div>

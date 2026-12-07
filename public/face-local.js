@@ -18,16 +18,16 @@
     if (action === 'enroll_face' || action === 'revoke_face') {
       var p = find(i.patient_id); if (!p) return { ok: false, message: 'المريض غير موجود.' };
       var cred = String(i.credential || '').trim();
-      if (!cred || !((p.otp && p.otp.code === cred && (action === 'revoke_face' || p.otp.active)) || p.national_id === cred)) return { ok: false, message: 'أدخل كود OTP الحالي للمريض لتأكيد الهوية.' };
+      if (!cred || !((p.otp && p.otp.code === cred && (action === 'revoke_face' || p.otp.active)) || p.national_id === cred)) return { ok: false, message: 'أدخل كود التحقق الحالي للمريض لتأكيد الهوية.' };
       p.audit_logs = p.audit_logs || [];
       if (action === 'enroll_face') {
         if (i.consent !== true) return { ok: false, message: 'يجب موافقة المريض الصريحة لتفعيل المسح السريع.' };
         if (!valid(i.descriptor)) return { ok: false, message: 'بصمة الوجه غير صالحة.' };
         p.face = { descriptor: i.descriptor, consent: true, enrolled_at: now() }; p.face_enrolled = true;
-        p.audit_logs.unshift({ datetime: now(), doctor: 'المريض نفسه', doctor_otp: '—', governorate: p.governorate, facility: 'تطبيق المحفظة', auth_method: 'OTP المريض', action: 'تفعيل المسح السريع بالوجه للطوارئ (بموافقة المريض)' });
+        p.audit_logs.unshift({ datetime: now(), doctor: 'المريض نفسه', doctor_otp: '—', governorate: p.governorate, facility: 'تطبيق المحفظة', auth_method: 'كود المريض', action: 'تفعيل المسح السريع بالوجه للطوارئ (بموافقة المريض)' });
       } else {
         delete p.face; p.face_enrolled = false;
-        p.audit_logs.unshift({ datetime: now(), doctor: 'المريض نفسه', doctor_otp: '—', governorate: p.governorate, facility: 'تطبيق المحفظة', auth_method: 'OTP المريض', action: 'إلغاء المسح السريع بالوجه وحذف بصمة الوجه' });
+        p.audit_logs.unshift({ datetime: now(), doctor: 'المريض نفسه', doctor_otp: '—', governorate: p.governorate, facility: 'تطبيق المحفظة', auth_method: 'كود المريض', action: 'إلغاء المسح السريع بالوجه وحذف بصمة الوجه' });
       }
       save(store); return { ok: true, data: store };
     }

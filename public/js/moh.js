@@ -8,6 +8,7 @@ function isMohEn() { return typeof getAppLanguage === 'function' && getAppLangua
 let selectedGov = 'الكل';
 
 function filterByGov(list) {
+  list = Array.isArray(list) ? list : [];
   return selectedGov === 'الكل' ? list : list.filter(item => item.governorate === selectedGov);
 }
 

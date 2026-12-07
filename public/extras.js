@@ -150,13 +150,23 @@
     var form = document.getElementById('register-doctor-form');
     if (!form || document.getElementById('x-doc-face-box')) return !!form;
     var btn = form.querySelector('button[type=submit]');
-    var box = el('<div id="x-doc-face-box" class="form-group full" style="border:1px dashed var(--green-border,#b9d8c6);border-radius:12px;padding:.8rem;">' +
-      '<label style="font-weight:800;">صورة وجه الطبيب (لدخول البوابة بمسح الوجه)</label>' +
-      '<div style="font-size:.8rem;color:#6b7280;margin:.25rem 0 .5rem;">تُحفظ بصمة رقمية فقط ولا تُحفظ الصورة. بعد التسجيل يكون الدخول: الباركود الثابت (كود الطبيب) ثم مسح الوجه.</div>' +
-      '<input id="x-doc-face-files" type="file" accept="image/*" class="form-control">' +
-      '<label style="display:flex;gap:.5rem;align-items:flex-start;margin-top:.5rem;font-size:.85rem;"><input id="x-doc-face-consent" type="checkbox"> <span>أوافق صراحةً على إنشاء بصمة وجه رقمية لتسجيل الدخول.</span></label>' +
-      '<div style="font-size:.78rem;color:#b45309;margin-top:.5rem;">' + NOTE + ' صورة كارنيه المزاولة وشهادة التخرج إلزامية للتسجيل، وللعرض التجريبي ارفع صوراً تجريبية فقط.</div></div>');
+    var box = el('<div id="x-doc-face-box" class="form-group full">' +
+      '<label>صورة وجه الطبيب (لدخول البوابة بمسح الوجه)</label>' +
+      '<div class="upload-drop-box">' +
+      '<input id="x-doc-face-files" class="upload-input-hidden" type="file" accept="image/*">' +
+      '<label for="x-doc-face-files" class="upload-modern-card">' +
+      '<span class="upload-icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span>' +
+      '<span class="upload-card-text"><span class="upload-card-title">إرفاق صورة وجهك</span><span class="upload-card-hint">تُحفظ بصمة رقمية فقط ولا تُحفظ الصورة</span></span>' +
+      '</label>' +
+      '<div id="x-doc-face-thumbs" class="x-face-thumbs"></div>' +
+      '</div>' +
+      '<label class="x-face-consent"><input id="x-doc-face-consent" type="checkbox"> <span>أوافق صراحةً على إنشاء بصمة وجه رقمية لتسجيل الدخول.</span></label></div>');
     btn.parentNode.insertBefore(box, btn);
+    var df = document.getElementById('x-doc-face-files'), dth = document.getElementById('x-doc-face-thumbs');
+    df.addEventListener('change', function () {
+      dth.innerHTML = '';
+      Array.prototype.slice.call(df.files, 0, 1).forEach(function (f) { var im = new Image(); im.src = URL.createObjectURL(f); im.alt = 'صورة وجه'; dth.appendChild(im); });
+    });
     return true;
   }
 

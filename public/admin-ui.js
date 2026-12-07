@@ -46,3 +46,22 @@
   function init() { gate(); watch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* site-wide background layer (icon + app name, follows language) */
+(function () {
+  function lang() { return (window.getAppLanguage ? window.getAppLanguage() : localStorage.getItem('nhw_lang')) === 'en' ? 'en' : 'ar'; }
+  function make() {
+    if (!document.body) return;
+    var bg = document.querySelector('.scan-bg');
+    if (!bg) {
+      bg = document.createElement('div'); bg.className = 'scan-bg'; bg.setAttribute('aria-hidden', 'true');
+      var img = document.createElement('img'); img.alt = ''; img.src = 'assets/scan-watermark.png';
+      var sp = document.createElement('span'); bg.appendChild(img); bg.appendChild(sp);
+      document.body.insertBefore(bg, document.body.firstChild);
+    }
+    var sp2 = bg.querySelector('span');
+    function upd() { var t = lang() === 'en' ? 'Health Wallet' : 'محفظة صحية'; if (sp2.textContent !== t) sp2.textContent = t; }
+    upd(); setInterval(upd, 600);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', make); else make();
+})();
