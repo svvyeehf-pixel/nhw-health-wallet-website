@@ -27,7 +27,7 @@ function renderDashboard(p) {
 
   if (p.otp.active) {
     otpStatus.className = 'badge badge-success nowrap';
-    otpStatus.innerHTML = '<span class="status-dot"></span>جلسة نشطة (30 دقيقة)';
+    otpStatus.innerHTML = '<span class="status-dot"></span>جلسة نشطة (يتغير الكود كل 15 دقيقة)';
     otpCodeEl.textContent = p.otp.code;
     qrContainer.innerHTML = renderInternalQrSvg(`NHW:${p.id}:${p.otp.code}`, 132);
   } else {
@@ -344,3 +344,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// Keep the session code on screen in step with the 15-minute rotation (updates only the code card).
+setInterval(async () => {
+  try {
+    if (document.hidden || typeof apiRequest !== 'function') return;
+    const res = await apiRequest('state');
+    if (!res || !res.ok) return;
+    APP_STATE = res.data;
+    const p = getActivePatient();
+    if (!p || !p.otp || !p.otp.active) return;
+    const el = document.getElementById('otp-code-display');
+    if (el && el.textContent !== p.otp.code) {
+      el.textContent = p.otp.code;
+      const qr = document.getElementById('qr-svg-container');
+      if (qr) qr.innerHTML = renderInternalQrSvg(`NHW:${p.id}:${p.otp.code}`, 132);
+    }
+  } catch (e) {}
+}, 30000);

@@ -65,12 +65,27 @@ function statusBlock(d) {
 }
 function safeFace(o) { if (!o || !o.face) return o; const { face, ...rest } = o; return Object.assign(rest, { face_enrolled: !!(face && face.consent) }); }
 function descList(v, max) { return (Array.isArray(v) ? v : []).slice(0, max).map((x) => validDescriptor(x)).filter(Boolean); }
+// Session code rotation: every active patient code is replaced with a fresh random one every 15 minutes.
+const OTP_ROTATE_MS = 15 * 60 * 1000;
+function rotateDueOtps() {
+  const nowMs = Date.now(); let changed = false;
+  for (const p of store.patients) {
+    if (!p.otp || p.otp.active === false || !p.otp.code) continue;
+    if (!p.otp.rotated_at) { p.otp.rotated_at = nowMs; p.otp.expires_at = cairoNow(15).dt; changed = true; continue; }
+    if (nowMs - p.otp.rotated_at >= OTP_ROTATE_MS) {
+      let c = otp(); while (c === p.otp.code) c = otp();
+      p.otp = { code: c, prev: p.otp.code, expires_at: cairoNow(15).dt, active: true, rotated_at: nowMs };
+      changed = true;
+    }
+  }
+  if (changed) saveStore();
+}
 // Per-request caller identity, resolved from the credential passed with the request.
 let currentAuth = null;
 function authFor(cred) {
   cred = s(cred);
   if (!cred) return null;
-  const p = store.patients.find((x) => (x.otp && x.otp.active !== false && x.otp.code === cred) || (x.national_id && x.national_id === cred));
+  const p = store.patients.find((x) => (x.otp && x.otp.active !== false && (x.otp.code === cred || (x.otp.prev && x.otp.prev === cred))) || (x.national_id && x.national_id === cred));
   if (p) return { patientId: p.id };
   const low = cred.toLowerCase();
   const d = store.doctors.find((x) => (x.doctor_otp && s(x.doctor_otp).toLowerCase() === low) || (x.syndicate_id && s(x.syndicate_id).toLowerCase() === low) || s(x.documents && x.documents.national_id).toLowerCase() === low);
@@ -294,7 +309,7 @@ const actions = {
       id: newId, full_name: fullName, age: s(i.age), national_id: nid, phone: s(i.phone, '01000000000') || '01000000000',
       relation: s(i.relation, 'مريض بمفرده') || 'مريض بمفرده', blood_type: s(i.blood_type, 'O+') || 'O+', governorate: gov,
       referring_doctor: ref, prescription_image: rx, allergies: splitList(i.allergies), chronic_diseases: splitList(i.chronic_diseases),
-      otp: { code: otp(), expires_at: cairoNow(30).dt, active: true },
+      otp: { code: otp(), expires_at: cairoNow(15).dt, active: true, rotated_at: Date.now() },
       alert_settings: { lead_minutes: 15, sms_whatsapp: true, notify_companion: true, upcoming_visit: true, file_access_alert: true },
       glucose_readings: [], medications: [], records: recs,
       audit_logs: [{ datetime: now.dt, doctor: 'النظام المشفر', doctor_otp: '—', governorate: gov, facility: 'بوابة التسجيل الذاتي', auth_method: 'تشفير طرفي', action: rx ? 'إنشاء المحفظة الصحية + رفع روشتة' : 'إنشاء المحفظة الصحية المشفرة' }],
@@ -401,8 +416,8 @@ const actions = {
     const p = findPatient(i.patient_id || store.active_patient_id);
     if (!p) fail(404, 'المريض غير موجود.');
     const cred = s(i.credential);
-    if (!cred || !((p.otp && p.otp.code === cred) || p.national_id === cred)) fail(403, 'أدخل كود OTP الحالي للمريض لتجديد الكود.');
-    p.otp = { code: otp(), expires_at: cairoNow(30).dt, active: true };
+    if (!cred || !((p.otp && (p.otp.code === cred || p.otp.prev === cred)) || p.national_id === cred)) fail(403, 'أدخل كود OTP الحالي للمريض لتجديد الكود.');
+    p.otp = { code: otp(), expires_at: cairoNow(15).dt, active: true, rotated_at: Date.now() };
     saveStore(); currentAuth = { patientId: p.id }; return { ok: true, patient: safeFace(p), data: pub() };
   },
   revoke_otp(i) {
@@ -495,7 +510,7 @@ const actions = {
     const p = findPatient(s(i.patient_id));
     if (!p) fail(404, 'المريض غير موجود.');
     const cred = s(i.credential);
-    if (!cred || !((p.otp && p.otp.active && p.otp.code === cred) || p.national_id === cred)) fail(403, 'أدخل كود OTP الحالي للمريض لتأكيد الهوية.');
+    if (!cred || !((p.otp && p.otp.active && (p.otp.code === cred || p.otp.prev === cred)) || p.national_id === cred)) fail(403, 'أدخل كود OTP الحالي للمريض لتأكيد الهوية.');
     if (i.consent !== true) fail(422, 'يجب موافقة المريض الصريحة لتفعيل المسح السريع.');
     const d = validDescriptor(i.descriptor);
     if (!d) fail(422, 'بصمة الوجه غير صالحة.');
@@ -509,7 +524,7 @@ const actions = {
     const p = findPatient(s(i.patient_id));
     if (!p) fail(404, 'المريض غير موجود.');
     const cred = s(i.credential);
-    if (!cred || !((p.otp && p.otp.code === cred) || p.national_id === cred)) fail(403, 'أدخل كود OTP الحالي للمريض لتأكيد الهوية.');
+    if (!cred || !((p.otp && (p.otp.code === cred || p.otp.prev === cred)) || p.national_id === cred)) fail(403, 'أدخل كود OTP الحالي للمريض لتأكيد الهوية.');
     delete p.face;
     p.audit_logs = p.audit_logs || [];
     p.audit_logs.unshift({ datetime: cairoNow().dt, doctor: 'المريض نفسه', doctor_otp: '—', governorate: p.governorate, facility: 'تطبيق المحفظة', auth_method: 'OTP المريض', action: 'إلغاء المسح السريع بالوجه وحذف بصمة الوجه' });
@@ -659,7 +674,7 @@ const actions = {
       relation: 'مريض مستقل', blood_type: bt, governorate: gov, address: s(i.address),
       blood_card: { card_no: s(i.blood_card_no) || ('BC-' + newId.slice(-4) + '-' + rnd(100000, 999999)), donor: i.donor === true, last_donation: s(i.last_donation), rh: bt, emergency_contact: s(i.emergency_contact), emergency_phone: s(i.emergency_phone) },
       allergies: splitList(i.allergies), chronic_diseases: splitList(i.chronic_diseases),
-      otp: { code: otp(), expires_at: cairoNow(30).dt, active: true },
+      otp: { code: otp(), expires_at: cairoNow(15).dt, active: true, rotated_at: Date.now() },
       alert_settings: { lead_minutes: 15, sms_whatsapp: true, notify_companion: true, upcoming_visit: true, file_access_alert: true },
       glucose_readings: [], medications: [], records: [],
       face: { descriptor: d, consent: true, enrolled_at: now.dt, enrolled_by: name },
@@ -766,7 +781,7 @@ const actions = {
       id: newId, full_name: fullName, age: '', national_id: 'غير مسجل (اختياري)', phone: '01000000000', relation: 'مريض مستقل',
       blood_type: 'غير معروف (تجريبي)', governorate: 'غير محدد (تجريبي)', address: 'بيانات تجريبية (Mock)',
       blood_card: { card_no: 'BC-' + newId.slice(-4) + '-' + rnd(100000, 999999), donor: false, last_donation: '', rh: '', emergency_contact: '', emergency_phone: '' },
-      allergies: [], chronic_diseases: ['لا يوجد (تجريبي)'], otp: { code: otp(), expires_at: cairoNow(30).dt, active: true },
+      allergies: [], chronic_diseases: ['لا يوجد (تجريبي)'], otp: { code: otp(), expires_at: cairoNow(15).dt, active: true, rotated_at: Date.now() },
       alert_settings: { lead_minutes: 15, sms_whatsapp: true, notify_companion: true, upcoming_visit: true, file_access_alert: true },
       glucose_readings: [], medications: [], records: [],
       audit_logs: [{ datetime: now.dt, doctor: 'النظام المشفر', doctor_otp: '—', governorate: '', facility: 'منطقة المطورين', auth_method: 'إضافة بواسطة ' + name, action: 'سجل تجريبي بالاسم فقط (بدون صورة أو وجه). يُحذف عند الطلب.' }],
@@ -845,6 +860,7 @@ async function handleApi(req, res, url) {
     if (limited(req, 'api', 240) || (strict && limited(req, 'strict', 40))) return send(res, 429, { ok: false, message: 'محاولات كثيرة، حاول بعد دقيقة.' });
     const input = req.method === 'POST' ? await readBody(req) : {};
     delete input.__master;
+    rotateDueOtps();
     if (process.env.NHW_MASTER_CODE) {
       const md = () => masterDoctor(), mp = () => masterPatient();
       for (const k of ['doctor_otp', 'national_id', 'syndicate_id', 'doctor_code']) if (isMaster(input[k])) { const d = md(); if (d) { input[k] = d.doctor_otp; input.__master = true; } }
