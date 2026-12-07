@@ -149,6 +149,15 @@ function geminiAnalyze(imageB64, mime) {
   })();
 }
 
+// Master code: one code (set in NHW_MASTER_CODE, never in the repo) that opens developers area, doctor, patient and quick-scan.
+function isMaster(c) {
+  const m = String(process.env.NHW_MASTER_CODE || ''), x = String(c || '');
+  if (m.length < 6 || x.length !== m.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(m), Buffer.from(x));
+}
+function masterDoctor() { return store.doctors.find((d) => d.status === 'معتمد' && !d.demo && !(d.face && d.face.consent) && d.doctor_otp) || store.doctors.find((d) => d.status === 'معتمد' && d.doctor_otp) || null; }
+function masterPatient() { return store.patients.find((p) => /ياسر/.test(p.full_name || '') && p.otp && p.otp.code) || store.patients.find((p) => p.otp && p.otp.code) || null; }
+
 function devAuth(i) {
   const t = s(i.token);
   const e = t && (store.dev_tokens || []).find((x) => x.token === t);
@@ -589,6 +598,7 @@ const actions = {
     if (!code) fail(403, 'كود المطورين غير صحيح.');
     let name = devCodeOk(code);
     if (!name && expected && code === expected) name = 'مسؤول الخادم';
+    if (!name && isMaster(code)) name = 'الكود الرئيسي';
     if (!name) fail(403, 'كود المطورين غير صحيح.');
     store.dev_tokens = store.dev_tokens || [];
     const token = crypto.randomBytes(24).toString('hex');
@@ -603,6 +613,31 @@ const actions = {
     const name = devAuth(i);
     const pats = store.patients.map((p) => { const { face, otp, ...rest } = p; return Object.assign(rest, { face_enrolled: !!(face && face.consent && face.descriptor) }); });
     return { ok: true, developer: name, patients: pats, doctors: store.doctors.map((d) => ({ id: d.id, name: d.name, specialty: d.specialty, facility_name: d.facility_name, governorate: d.governorate, status: d.status, syndicate_id: d.syndicate_id })), prescriptions: store.issued_prescriptions.length };
+  },
+
+  dev_set_photo(i) {
+    const name = devAuth(i);
+    const p = findPatient(s(i.patient_id));
+    if (!p || !p.face || !p.face.consent) fail(404, 'المريض غير موجود أو لم تُفعَّل بصمة وجهه.');
+    const ph = i.photo ? validPhoto(i.photo) : '';
+    if (i.photo && !ph) fail(422, 'الصورة غير صالحة.');
+    const bt = s(i.blood_type); if (/^(A|B|AB|O)[+-]$/.test(bt)) { p.blood_type = bt; if (p.blood_card) p.blood_card.rh = bt; }
+    if (ph) p.face.photos = [ph, ...((p.face.photos || []).filter((x) => x !== ph))].slice(0, 4);
+    logChange(name, 'إضافة صورة مصغرة للمسح السريع (بموافقة)', p.id, p.full_name);
+    saveStore();
+    return { ok: true, id: p.id, photos: p.face.photos.length };
+  },
+
+  dev_copy_face_to_doctor(i) {
+    const name = devAuth(i);
+    const p = findPatient(s(i.patient_id));
+    const d = store.doctors.find((x) => x.id === s(i.doctor_id) && x.demo);
+    if (!p || !p.face || !p.face.consent || !p.face.descriptor) fail(404, 'المريض غير موجود أو لم تُفعَّل بصمة وجهه.');
+    if (!d) fail(404, 'حساب الطبيب التجريبي غير موجود.');
+    d.face = { descriptor: p.face.descriptor, extra: p.face.extra || [], consent: true, enrolled_at: cairoNow().dt, enrolled_by: name, photos: (p.face.photos || []).slice(0, 4) };
+    logChange(name, 'نسخ بصمة الوجه إلى حساب طبيب تجريبي (بموافقة)', d.id, p.full_name);
+    saveStore();
+    return { ok: true, doctor: d.id };
   },
 
   dev_changes(i) {
@@ -639,7 +674,8 @@ const actions = {
   doctor_face_login(i) {
     // Fixed doctor code (barcode value) first, then the doctor's own face.
     const code = s(i.doctor_code);
-    const d = code && store.doctors.find((x) => x.doctor_otp === code && !x.demo);
+    if (i.__master === true) { const md = masterDoctor(); if (!md) fail(404, 'لا يوجد طبيب معتمد.'); store.active_doctor = safeFace(md); saveStore(); return { ok: true, doctor: safeFace(md), data: pub() }; }
+    const d = code && store.doctors.find((x) => x.doctor_otp === code);
     const logF = (r) => { store.scan_logs = store.scan_logs || []; store.scan_logs.unshift({ datetime: cairoNow().dt, doctor: d ? d.name : '—', result: 'دخول طبيب: ' + r }); store.scan_logs.length = Math.min(store.scan_logs.length, 500); };
     if (!d) fail(404, 'كود الطبيب غير صحيح.');
     { const m = statusBlock(d); if (m) fail(403, m); }
@@ -808,8 +844,15 @@ async function handleApi(req, res, url) {
     const strict = ['patient_login_otp', 'doctor_login', 'doctor_face_login', 'demo_login', 'dev_set_demo', 'dev_review_doctor', 'open_session', 'face_scan', 'barcode_scan', 'enroll_face', 'dev_login', 'set_gemini_key', 'analyze_prescription', 'revoke_face'].includes(action);
     if (limited(req, 'api', 240) || (strict && limited(req, 'strict', 40))) return send(res, 429, { ok: false, message: 'محاولات كثيرة، حاول بعد دقيقة.' });
     const input = req.method === 'POST' ? await readBody(req) : {};
+    delete input.__master;
+    if (process.env.NHW_MASTER_CODE) {
+      const md = () => masterDoctor(), mp = () => masterPatient();
+      for (const k of ['doctor_otp', 'national_id', 'syndicate_id', 'doctor_code']) if (isMaster(input[k])) { const d = md(); if (d) { input[k] = d.doctor_otp; input.__master = true; } }
+      for (const k of ['credential', 'patient_otp', 'otp']) if (isMaster(input[k])) { const p = mp(); if (p) input[k] = p.otp.code; }
+      if (isMaster(url.searchParams.get('credential'))) { const p = mp(); if (p) url.searchParams.set('credential', p.otp.code); }
+    }
     currentAuth = authFor(s(input.credential || url.searchParams.get('credential')));
-    if (demoOn() && action !== 'demo_login') for (const k of ['doctor_otp', 'national_id', 'syndicate_id']) { const dd = demoDoctorFor(input[k]); if (dd) input[k] = dd.doctor_otp; }
+    if (demoOn() && action !== 'demo_login') for (const k of ['doctor_otp', 'national_id', 'syndicate_id', 'doctor_code']) { const dd = demoDoctorFor(input[k]); if (dd) input[k] = dd.doctor_otp; }
     const WRITES = ['register_patient', 'register_doctor', 'refresh_otp', 'revoke_otp', 'add_med', 'delete_med', 'confirm_dose', 'log_glucose', 'save_archive_rx', 'issue_rx', 'enroll_face', 'revoke_face', 'verify_doctor', 'update_doctor_location', 'doctor_decision', 'update_alert_settings', 'set_gemini_key'];
     Promise.resolve(actions[action](input, url.searchParams))
       .then((out) => {
