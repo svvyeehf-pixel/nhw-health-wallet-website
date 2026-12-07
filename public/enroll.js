@@ -15,6 +15,9 @@
     var card = document.getElementById('face-card'); if (!card || busy) return;
     var p = patient(); if (!p) { card.innerHTML = ''; return; }
     var on = !!(p.face_enrolled || (p.face && p.face.consent));
+    var key = p.id + '|' + on + '|' + (document.documentElement.lang || '') + '|' + (document.documentElement.dir || '');
+    if (card.dataset.key === key && card.innerHTML) return;
+    card.dataset.key = key;
     card.innerHTML =
       '<h2 class="card-title">المسح السريع للطوارئ بالوجه</h2>' +
       '<p class="scan-hint">طبيب معتمد يتعرف عليك بمسح وجهك في الطوارئ ويرى بياناتك الحيوية. يُحفظ رقم التعريف فقط (لا صورة)، وكل اطلاع يُسجَّل، ويمكنك الإلغاء في أي وقت.</p>' +
@@ -52,7 +55,7 @@
       if (!res.ok) { msg(res.message || 'تعذر التفعيل'); return; }
       APP_STATE = res.data; showToast('تم تفعيل المسح السريع بالوجه.');
     } catch (e) { NHWFace.stopCamera(); msg(NHWFace.errorText(e)); }
-    finally { busy = false; if (document.getElementById('face-card') && /تم تفعيل|مفعّل/.test(document.getElementById('face-card').textContent) === false) {} var pp = patient(); if (pp && (pp.face_enrolled || pp.face)) render(); else { var b = document.getElementById('face-enroll'); if (b) b.disabled = false; } }
+    finally { busy = false; var fc0 = document.getElementById('face-card'); if (fc0) fc0.dataset.key = ''; if (document.getElementById('face-card') && /تم تفعيل|مفعّل/.test(document.getElementById('face-card').textContent) === false) {} var pp = patient(); if (pp && (pp.face_enrolled || pp.face)) render(); else { var b = document.getElementById('face-enroll'); if (b) b.disabled = false; } }
   }
   async function revoke() {
     var p = patient(); if (!p || busy) return;

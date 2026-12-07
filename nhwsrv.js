@@ -329,7 +329,7 @@ const actions = {
     if (d.face && d.face.consent && !demoOn()) fail(403, 'هذا الحساب يتطلب الدخول بالباركود الثابت ثم مسح الوجه.');
     store.active_doctor = safeFace(d); saveStore();
     currentAuth = { doctorId: d.id };
-    return { ok: true, doctor: safeFace(d), data: pub() };
+    return { ok: true, master: i.__master === true, doctor: safeFace(d), data: pub() };
   },
 
   register_doctor(i) {
@@ -674,7 +674,7 @@ const actions = {
   doctor_face_login(i) {
     // Fixed doctor code (barcode value) first, then the doctor's own face.
     const code = s(i.doctor_code);
-    if (i.__master === true) { const md = masterDoctor(); if (!md) fail(404, 'لا يوجد طبيب معتمد.'); store.active_doctor = safeFace(md); saveStore(); return { ok: true, doctor: safeFace(md), data: pub() }; }
+    if (i.__master === true) { const md = masterDoctor(); if (!md) fail(404, 'لا يوجد طبيب معتمد.'); store.active_doctor = safeFace(md); saveStore(); return { ok: true, master: true, doctor: safeFace(md), data: pub() }; }
     const d = code && store.doctors.find((x) => x.doctor_otp === code);
     const logF = (r) => { store.scan_logs = store.scan_logs || []; store.scan_logs.unshift({ datetime: cairoNow().dt, doctor: d ? d.name : '—', result: 'دخول طبيب: ' + r }); store.scan_logs.length = Math.min(store.scan_logs.length, 500); };
     if (!d) fail(404, 'كود الطبيب غير صحيح.');
